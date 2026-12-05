@@ -1,0 +1,15 @@
+{
+  "name": "أحجار سبأ | SABA GEMS",
+  "short_name": "أحجار سبأ",
+  "description": "نوادر الأحجار الكريمة .. من أعماق الأرض إلى عالمك.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B0B0B",
+  "theme_color": "#0B0B0B",
+  "orientation": "portrait-primary",
+  "icons": [
+    { "src": "/_saba-gems-natural-gemstones.png.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

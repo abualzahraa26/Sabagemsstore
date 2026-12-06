@@ -34,10 +34,12 @@ export function AdminPanel({
   const [pPlace, setPPlace] = useState<'top' | 'middle' | 'bottom'>('bottom');
   const [pImg, setPImg] = useState(imageUrls.rings);
 
-  const [prodName, setProdName] = useState('');
+    const [prodName, setProdName] = useState('');
   const [prodCat, setProdCat] = useState(categories[0]?.name || 'العقيق اليماني');
   const [prodPrice, setProdPrice] = useState('');
+  const [prodDesc, setProdDesc] = useState('');
   const [prodImg, setProdImg] = useState(imageUrls.red);
+
 
   const [revName, setRevName] = useState('');
   const [revCity, setRevCity] = useState('الرياض');
@@ -231,11 +233,11 @@ export function AdminPanel({
 
         {tab === 'products' && (
           <div style={{ display: 'grid', gap: 14 }}>
-            <form onSubmit={(e) => {
+                       <form onSubmit={(e) => {
               e.preventDefault();
               if (!prodName || !prodPrice) return;
-              setProducts([{ id: `p-${Date.now()}`, name: prodName, category: prodCat, subType: prodCat, price: Number(prodPrice), image: prodImg, gallery: [prodImg], rating: 5, reviews: 1, badge: 'جديد', stock: 5, specs: { weight: '12 قيراط', dimensions: '18 × 14 ملم', origin: 'اليمن', treatment: 'طبيعي 100%', code: `SG-${Date.now().toString().slice(-4)}` }, sizes: ['9', '10', '11'] }, ...products]);
-              setProdName(''); setProdPrice('');
+              setProducts([{ id: `p-${Date.now()}`, name: prodName, category: prodCat, subType: prodCat, price: Number(prodPrice), description: prodDesc, image: prodImg, gallery: [prodImg], rating: 5, reviews: 1, badge: 'جديد', stock: 5, specs: { weight: '12 قيراط', dimensions: '18 × 14 ملم', origin: 'اليمن', treatment: 'طبيعي 100%', code: `SG-${Date.now().toString().slice(-4)}` }, sizes: ['9', '10', '11'] }, ...products]);
+              setProdName(''); setProdPrice(''); setProdDesc('');
               window.alert('تمت إضافة المنتج!');
             }} style={{ background: '#fff', padding: 16, borderRadius: 14, display: 'grid', gap: 8 }}>
               <h3>إضافة منتج جديد</h3>
@@ -244,12 +246,14 @@ export function AdminPanel({
                 {categories.map((c) => <option key={c.id} value={c.name}>{c.name}</option>)}
               </select>
               <input type="number" required placeholder="السعر (ر.س)" value={prodPrice} onChange={(e) => setProdPrice(e.target.value)} style={{ padding: 10, borderRadius: 8, border: '1px solid #ddd' }} />
+              <textarea placeholder="وصف تفصيلي للقطعة (حكاية الحجر، نقاوته، مميزاته...)" value={prodDesc} onChange={(e) => setProdDesc(e.target.value)} rows={3} style={{ padding: 10, borderRadius: 8, border: '1px solid #ddd' }} />
               <label style={{ padding: 10, border: '1px dashed #D4AF37', borderRadius: 8, cursor: 'pointer', display: 'flex', gap: 8 }}>
                 <ImagePlus size={18} /> <span>صورة المنتج من المعرض</span>
                 <input type="file" accept="image/*" onChange={(e) => onFile(e, setProdImg)} style={{ display: 'none' }} />
               </label>
               <button type="submit" className="gold-button"><Plus size={16} /> إضافة المنتج</button>
             </form>
+
             {products.map((p) => (
               <div key={p.id} style={{ display: 'flex', alignItems: 'center', gap: 10, background: '#fff', padding: 10, borderRadius: 10 }}>
                 <img src={p.image} alt="" style={{ width: 48, height: 48, borderRadius: 8, objectFit: 'cover' }} />

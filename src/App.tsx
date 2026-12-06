@@ -374,15 +374,81 @@ export function App() {
           <div className="catalog-page"><h2>المفضلة ({wishlist.length})</h2></div>
         )}
       </main>
+      <footer style={{ background: '#0B0B0B', color: '#f8fafc', padding: '36px 20px 96px', marginTop: 32, borderTop: '2px solid #D4AF37' }}>
+        <div style={{ maxWidth: 1100, margin: '0 auto', display: 'grid', gap: 28 }}>
+          
+          {/* القسم العلوي: الشعار والوصف */}
+          <div style={{ textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
+            {settings.logo ? <img src={settings.logo} alt={settings.storeName} style={{ height: 54, objectFit: 'contain' }} /> : <Crown size={34} color="#D4AF37" />}
+            <h3 style={{ margin: 0, fontSize: 18, color: '#D4AF37' }}>{settings.storeName}</h3>
+            <p style={{ margin: 0, fontSize: 13, color: '#cbd5e1', maxWidth: 460, lineHeight: 1.7 }}>
+              وجهتك الأولى لاقتناء أندر الأحجار الكريمة والعقيق اليماني الأصيل والخواتم الملكية بضمان الجودة والأصالة 100%.
+            </p>
+          </div>
 
-      <footer className="site-footer">
-        <div className="footer-inner">
-          <div className="footer-links">
-            {pages.map((p) => <button key={p.id} type="button" onClick={() => openPage(p.slug)}>{p.title}</button>)}
-            <a href={whatsappLink(settings.whatsapp, 'مرحباً أحجار سبأ')} target="_blank" rel="noreferrer">تواصل واتساب</a>
+          {/* روابط الصفحات المهمة */}
+          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 16, borderTop: '1px solid #1e293b', borderBottom: '1px solid #1e293b', padding: '14px 0' }}>
+            <button type="button" onClick={() => { setPageSlug(null); setTab('home'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} style={{ background: 'none', border: 'none', color: '#e2e8f0', fontSize: 13, cursor: 'pointer' }}>الرئيسية</button>
+            <button type="button" onClick={() => openCategory('الكل')} style={{ background: 'none', border: 'none', color: '#e2e8f0', fontSize: 13, cursor: 'pointer' }}>جميع المنتجات</button>
+            {pages.map((p) => (
+              <button key={p.id} type="button" onClick={() => openPage(p.slug)} style={{ background: 'none', border: 'none', color: '#e2e8f0', fontSize: 13, cursor: 'pointer' }}>{p.title}</button>
+            ))}
+            <a href={whatsappLink(settings.whatsapp, 'مرحباً أحجار سبأ، أود التواصل مع خدمة العملاء')} target="_blank" rel="noreferrer" style={{ color: '#25D366', fontSize: 13, textDecoration: 'none', fontWeight: 600 }}>تواصل واتساب</a>
+          </div>
+
+          {/* شارة التوثيق في منصة العمل الحر */}
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
+            <div style={{ background: '#ffffff', color: '#0f172a', padding: '10px 20px', borderRadius: 12, display: 'inline-flex', alignItems: 'center', gap: 12, boxShadow: '0 4px 12px rgba(0,0,0,0.25)' }}>
+              <div style={{ width: 38, height: 38, borderRadius: 10, background: '#0f766e', color: '#fff', display: 'grid', placeItems: 'center', flexShrink: 0 }}>
+                <ShieldCheck size={24} />
+              </div>
+              <div style={{ textAlign: 'right' }}>
+                <div style={{ fontSize: 11, color: '#64748b', fontWeight: 600 }}>متجر موثّق ومعتمد لدى</div>
+                <div style={{ fontSize: 14, fontWeight: 800, color: '#0f172a' }}>منصة العمل الحر • المركز السعودي للأعمال</div>
+              </div>
+            </div>
+          </div>
+
+          {/* رموز وسائل الدفع المتاحة لثقة العميل */}
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}>
+            <span style={{ fontSize: 12, color: '#94a3b8' }}>وسائل دفع آمنة ومعتمدة</span>
+            <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 8 }}>
+              <span style={{ background: '#fff', color: '#0072CE', padding: '5px 12px', borderRadius: 6, fontSize: 12, fontWeight: 800, letterSpacing: 0.5 }}>mada | مدى</span>
+              <span style={{ background: '#fff', color: '#1A1F71', padding: '5px 12px', borderRadius: 6, fontSize: 12, fontWeight: 900, fontStyle: 'italic' }}>VISA</span>
+              <span style={{ background: '#fff', color: '#EB001B', padding: '5px 12px', borderRadius: 6, fontSize: 12, fontWeight: 800, display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                <span style={{ width: 10, height: 10, borderRadius: '50%', background: '#EB001B', display: 'inline-block' }} />
+                <span style={{ width: 10, height: 10, borderRadius: '50%', background: '#F79E1B', marginRight: -6, display: 'inline-block' }} />
+                <span style={{ color: '#0f172a', marginRight: 4 }}>Mastercard</span>
+              </span>
+              <span style={{ background: '#fff', color: '#000', padding: '5px 12px', borderRadius: 6, fontSize: 12, fontWeight: 800 }}> Pay</span>
+            </div>
+          </div>
+
+          {/* أيقونات التواصل الاجتماعي */}
+          <div style={{ display: 'flex', justifyContent: 'center', gap: 12 }}>
+            {settings.tiktok && (
+              <a href={settings.tiktok} target="_blank" rel="noreferrer" aria-label="TikTok" style={{ width: 36, height: 36, borderRadius: '50%', border: '1px solid #334155', display: 'grid', placeItems: 'center', color: '#f8fafc' }}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" /></svg>
+              </a>
+            )}
+            {settings.snapchat && (
+              <a href={settings.snapchat} target="_blank" rel="noreferrer" aria-label="Snapchat" style={{ width: 36, height: 36, borderRadius: '50%', border: '1px solid #334155', display: 'grid', placeItems: 'center', color: '#f8fafc' }}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 3c-2.8 0-5 2.2-5 5v2.5c-.6.2-1.5.5-1.5 1.2 0 .6.8.9 1.4 1.1-.4 1.8-1.9 3.2-3.4 3.7.5.8 1.8 1.2 3.2 1.3.3.7.8 1.7 1.8 1.7.8 0 1.6-.5 3.5-.5s2.7.5 3.5.5c1 0 1.5-1 1.8-1.7 1.4-.1 2.7-.5 3.2-1.3-1.5-.5-3-1.9-3.4-3.7.6-.2 1.4-.5 1.4-1.1 0-.7-.9-1-1.5-1.2V8c0-2.8-2.2-5-5-5z" /></svg>
+              </a>
+            )}
+            {settings.instagram && (
+              <a href={settings.instagram} target="_blank" rel="noreferrer" aria-label="Instagram" style={{ width: 36, height: 36, borderRadius: '50%', border: '1px solid #334155', display: 'grid', placeItems: 'center', color: '#f8fafc' }}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="2" y="2" width="20" height="20" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" /></svg>
+              </a>
+            )}
+          </div>
+
+          <div style={{ textAlign: 'center', fontSize: 12, color: '#64748b' }}>
+            جميع الحقوق محفوظة © {new Date().getFullYear()} {settings.storeName}
           </div>
         </div>
       </footer>
+
 
       <nav className="bottom-nav">
         <button type="button" className={tab === 'home' ? 'active' : ''} onClick={() => { setPageSlug(null); setTab('home'); }}><Home size={20} /><span>الرئيسية</span></button>

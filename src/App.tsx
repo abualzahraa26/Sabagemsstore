@@ -35,6 +35,12 @@ export function App() {
   const [checkout, setCheckout] = useState(false);
   const [cust, setCust] = useState({ name: '', location: '', phone: '', notes: '' });
   const [slideIdx, setSlideIdx] = useState(0);
+  const [installPrompt, setInstallPrompt] = useState<any>(null);
+  useEffect(() => {
+    const handler = (e: any) => { e.preventDefault(); setInstallPrompt(e); };
+    window.addEventListener('beforeinstallprompt', handler);
+    return () => window.removeEventListener('beforeinstallprompt', handler);
+  }, []);
 
   useEffect(() => {
     document.documentElement.style.setProperty('--primary', settings.primary);
@@ -79,21 +85,35 @@ export function App() {
   return (
     <div className={`app-shell theme-${settings.theme}`} dir="rtl">
       <div className="announcement-bar"><div className="announcement-track">{settings.announcement.map((t, i) => <span key={i}><Sparkles size={13} /> {t}</span>)}</div></div>
-
-      <header className="site-header">
-        <div className="header-inner">
+      <header className="site-header" style={{ position: 'sticky', top: 0, zIndex: 9995, background: '#0B0B0B', color: '#fff', borderBottom: '1px solid #222', padding: '10px 14px' }}>
+        <div className="header-inner" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', maxWidth: 1100, margin: '0 auto' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <button type="button" onClick={() => setMenuOpen(!menuOpen)} aria-label="القائمة" style={{ padding: 8 }}><Menu size={22} /></button>
-            <button type="button" className="brand-mark" onClick={() => { setPageSlug(null); setTab('home'); }}>
-              {settings.logo ? <img src={settings.logo} alt={settings.storeName} /> : <Crown size={24} />}
-              <div><strong>{settings.storeName}</strong><span>SABA GEMS</span></div>
+            <button type="button" onClick={() => setMenuOpen(true)} aria-label="القائمة" style={{ background: 'none', border: 'none', color: '#D4AF37', padding: 6, cursor: 'pointer', display: 'grid', placeItems: 'center' }}>
+              <Menu size={26} />
+            </button>
+            <button type="button" className="brand-mark" onClick={() => { setPageSlug(null); setTab('home'); }} style={{ background: 'none', border: 'none', color: '#fff', display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', textAlign: 'right' }}>
+              {settings.logo ? <img src={settings.logo} alt={settings.storeName} style={{ height: 38, objectFit: 'contain' }} /> : <Crown size={24} color="#D4AF37" />}
+              <div><strong style={{ display: 'block', fontSize: 15, color: '#D4AF37' }}>{settings.storeName}</strong><span style={{ fontSize: 10, opacity: 0.7 }}>SABA GEMS</span></div>
             </button>
           </div>
-          <div className="header-actions">
-            <button type="button" onClick={() => setShowSearch(!showSearch)}><Search size={20} /></button>
-            <button type="button" onClick={() => { setPageSlug(null); setTab('cart'); }}><ShoppingCart size={20} />{cartCount > 0 && <span className="badge-dot">{cartCount}</span>}</button>
+          <div className="header-actions" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            {installPrompt && (
+              <button
+                type="button"
+                onClick={async () => { installPrompt.prompt(); await installPrompt.userChoice; setInstallPrompt(null); }}
+                style={{ background: '#D4AF37', color: '#0B0B0B', border: 'none', borderRadius: 99, padding: '5px 11px', fontSize: 11, fontWeight: 800, cursor: 'pointer' }}
+              >
+                تثبيت التطبيق
+              </button>
+            )}
+            <button type="button" onClick={() => setShowSearch(!showSearch)} style={{ background: 'none', border: 'none', color: '#fff', padding: 6, cursor: 'pointer' }}><Search size={20} /></button>
+            <button type="button" onClick={() => { setPageSlug(null); setTab('cart'); }} style={{ position: 'relative', background: 'none', border: 'none', color: '#fff', padding: 6, cursor: 'pointer' }}>
+              <ShoppingCart size={20} />
+              {cartCount > 0 && <span className="badge-dot">{cartCount}</span>}
+            </button>
           </div>
         </div>
+
 
         {menuOpen && (
           <div onClick={() => setMenuOpen(false)} style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.45)', zIndex: 9998, display: 'flex', justifyContent: 'flex-start' }}>

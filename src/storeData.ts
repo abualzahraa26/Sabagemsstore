@@ -71,17 +71,21 @@ export const initialReviews: ReviewItem[] = [
 
 export const defaultSettings: StoreSettings = {
   storeName: 'أحجار سبأ',
-  logo: '/_saba-gems-natural-gemstones.png.png',
-  whatsapp: '+97451494223',
+  logo: './saba-gems-natural-gemstones.png.png',
+  whatsapp: '97451494223',
+  instagram: '',
+  tiktok: '',
+  snapchat: '',
   shippingThreshold: 750,
-  announcement: ['شحن مجاني للطلبات فوق 750 ر.س', 'خصم 10% على أول طلب — استخدم الكود SABA10', 'كل قطعة تحمل حكاية من أعماق الأرض'],
-  promoCodes: { SABA10: 10, WELCOME: 5 },
+  announcement: ['شحن مجاني للطلبات فوق 750 ر.س', 'كل قطعة تحمل حكاية من أعماق الأرض', 'استخدم الكود SABAT10 لخصم 10% على أول طلب'],
+  promoCodes: { SABAT10: 10, WELCOME5: 5 },
   primary: '#0B0B0B',
   accent: '#D4AF37',
   theme: 'royal',
   adminEmail: 'admin@sabagems.com',
   adminPassword: 'admin123',
 };
+
 
 export const defaultSlides: HeroSlide[] = [
   { id: 'h1', title: 'ندرة لا تتكرر', subtitle: 'عقيق يماني أصيل — مختار بعين خبيرة', image: imageUrls.red, cta: 'اكتشف المجموعة' },

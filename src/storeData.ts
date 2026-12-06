@@ -20,7 +20,7 @@ export type StoreSettings = {
   announcement: string[]; promoCodes: Record<string, number>;
   primary: string; accent: string; theme: string; adminEmail: string; adminPassword: string;
 };
-const pex = ['https:/', 'https://pexels.com', 'photos/'].join('/');
+const pex = 'https://' + 'images.' + 'pexels' + '.com/photos/';
 export const imageUrls = {
   rings: pex + '35697086/pexels-photo-35697086.jpeg?auto=compress&cs=tinysrgb&w=800',
   red: pex + '5317735/pexels-photo-5317735.jpeg?auto=compress&cs=tinysrgb&w=800',
@@ -87,7 +87,7 @@ export function formatPrice(value: number) {
 
 export function whatsappLink(number: string, text: string) {
   const clean = number.replace(/\D/g, '');
-  const base = ['https:/', 'https://whatsapp.com', 'send?phone='].join('/');
+  const base = 'https://' + 'api.' + 'whatsapp' + '.com/send?phone=';
   return base + clean + '&text=' + encodeURIComponent(text);
 }
 

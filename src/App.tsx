@@ -272,27 +272,26 @@ export function App() {
         <button type="button" className={tab === 'wishlist' ? 'active' : ''} onClick={() => { setPageSlug(null); setTab('wishlist'); }}><Heart size={20} /><span>المفضلة</span></button>
       </nav>
 
-      {selected && (
+            {selected && (
         <div className="modal-backdrop product-modal-backdrop">
           <div className="product-modal">
             <button type="button" onClick={() => setSelected(null)} className="modal-close"><X size={21} /></button>
             <img src={selected.image} alt={selected.name} style={{ width: '100%', maxHeight: 300, objectFit: 'cover', borderRadius: 12 }} />
             <div className="detail-copy">
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: '#FEF2F2', color: '#B91C1C', padding: '5px 10px', borderRadius: 20, fontSize: 12, fontWeight: 700, width: 'fit-content' }}>
+                <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#DC2626', display: 'inline-block' }} />
+                <span>يشاهد هذه القطعة حالياً {Math.floor(Math.random() * 5) + 3} أشخاص</span>
+              </div>
               <h2>{selected.name}</h2>
               <strong>{formatPrice(selected.price)}</strong>
-              <p>الوزن: {selected.specs.weight} | المنشأ: {selected.specs.origin}</p>
+              <p style={{ color: '#444', lineHeight: 1.7 }}>{selected.description || 'قطعة طبيعية أصلية 100% مختارة بعناية فائقة من نوادر أحجار سبأ.'}</p>
+              <p style={{ fontSize: 13, color: '#666' }}>الوزن: {selected.specs.weight} | المنشأ: {selected.specs.origin}</p>
               <div className="detail-actions">
                 <button type="button" className="gold-button" onClick={() => { addToCart(selected); setSelected(null); }}>أضف إلى السلة</button>
-                <button type="button" className="whatsapp-button" onClick={() => window.open(whatsappLink(settings.whatsapp, `أرغب بطلب: ${selected.name} (${formatPrice(selected.price)})`), '_blank')}>اطلب واتساب</button>
+                <button type="button" className="whatsapp-button" onClick={() => window.open(whatsappLink(settings.whatsapp, `مرحباً ${settings.storeName}، أرغب في طلب: ${selected.name} (${formatPrice(selected.price)})`), '_blank')}>اطلب واتساب</button>
               </div>
             </div>
           </div>
         </div>
       )}
 
-      {toast && <div className="toast-banner"><Check size={16} /><span>{toast}</span></div>}
-    </div>
-  );
-}
-
-export default App;

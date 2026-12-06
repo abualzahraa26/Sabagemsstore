@@ -16,10 +16,22 @@ export type StorePage = { id: string; title: string; slug: string; text: string;
 export type HeroSlide = { id: string; title: string; subtitle: string; image: string; cta: string };
 export type ReviewItem = { id: string; name: string; city: string; rating: number; comment: string; stone: string };
 export type StoreSettings = {
-  storeName: string; logo: string; whatsapp: string; shippingThreshold: number;
-  announcement: string[]; promoCodes: Record<string, number>;
-  primary: string; accent: string; theme: string; adminEmail: string; adminPassword: string;
+  storeName: string;
+  logo: string;
+  whatsapp: string;
+  instagram?: string;
+  tiktok?: string;
+  snapchat?: string;
+  shippingThreshold: number;
+  announcement: string[];
+  promoCodes: Record<string, number>;
+  primary: string;
+  accent: string;
+  theme: string;
+  adminEmail: string;
+  adminPassword: string;
 };
+
 const pex = 'https://' + 'images.' + 'pexels' + '.com/photos/';
 export const imageUrls = {
   rings: pex + '35697086/pexels-photo-35697086.jpeg?auto=compress&cs=tinysrgb&w=800',

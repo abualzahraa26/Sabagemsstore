@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
-import { ArrowLeft, ArrowRight, BadgeCheck, Check, Crown, Gem, Globe, Heart, Home, LayoutDashboard, Menu, Minus, Plus, Search, ShieldCheck, ShoppingBag, ShoppingCart, Sparkles, Star, Trash2, Truck, User, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BadgeCheck, Check, Crown, Gem, Globe, Heart, Home, LayoutDashboard, Menu, Minus, Plus, Search, ShieldCheck, ShoppingBag, ShoppingCart, Sparkles, Star, Trash2, Truck, User, Video, Gift, X } from 'lucide-react';
 import { AdminPanel } from './AdminPanel';
 import { defaultPages, defaultSettings, defaultSlides, formatPrice, initialCategories, initialProducts, initialReviews, whatsappLink, type CartItem, type Category, type HeroSlide, type Order, type Product, type ReviewItem, type StorePage, type StoreSettings } from './storeData';
 
@@ -225,11 +225,44 @@ export function App() {
               )}
             </section>
 
-            <div className="trust-strip">
-              <span><BadgeCheck size={20} /> <b>100% طبيعي</b></span>
-              <span><Truck size={20} /> <b>شحن آمن</b></span>
-              <span><Gem size={20} /> <b>اختيار خبير</b></span>
-            </div>
+                      <section style={{ padding: '24px 16px', background: '#ffffff' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 22, maxWidth: 820, margin: '0 auto', textAlign: 'center' }}>
+                
+                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
+                  <div style={{ width: 52, height: 52, borderRadius: 12, background: '#FAF6EE', border: '1px solid #EFE4CC', display: 'grid', placeItems: 'center', color: '#B8860B' }}>
+                    <ShieldCheck size={26} />
+                  </div>
+                  <strong style={{ fontSize: 15, color: '#0f172a', marginTop: 4 }}>أحجار طبيعية 100</strong>
+                  <p style={{ margin: 0, fontSize: 12, color: '#64748b', lineHeight: 1.6 }}>منتقاة بعناية ومفحوصة لضمان الأصالة والنقاء</p>
+                </div>
+
+                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
+                  <div style={{ width: 52, height: 52, borderRadius: 12, background: '#FAF6EE', border: '1px solid #EFE4CC', display: 'grid', placeItems: 'center', color: '#B8860B' }}>
+                    <Video size={26} />
+                  </div>
+                  <strong style={{ fontSize: 15, color: '#0f172a', marginTop: 4 }}>معاينة فيديو للحجر</strong>
+                  <p style={{ margin: 0, fontSize: 12, color: '#64748b', lineHeight: 1.6 }}>نرسل لك فيديو واضحاً للقطعة تحت الإضاءة قبل الشحن</p>
+                </div>
+
+                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
+                  <div style={{ width: 52, height: 52, borderRadius: 12, background: '#FAF6EE', border: '1px solid #EFE4CC', display: 'grid', placeItems: 'center', color: '#B8860B' }}>
+                    <Truck size={26} />
+                  </div>
+                  <strong style={{ fontSize: 15, color: '#0f172a', marginTop: 4 }}>شحن سريع ومؤمّن</strong>
+                  <p style={{ margin: 0, fontSize: 12, color: '#64748b', lineHeight: 1.6 }}>توصيل آمن ومضمون لجميع مناطق السعودية والخليج</p>
+                </div>
+
+                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
+                  <div style={{ width: 52, height: 52, borderRadius: 12, background: '#FAF6EE', border: '1px solid #EFE4CC', display: 'grid', placeItems: 'center', color: '#B8860B' }}>
+                    <Gift size={26} />
+                  </div>
+                  <strong style={{ fontSize: 15, color: '#0f172a', marginTop: 4 }}>تغليف ملكي فاخر</strong>
+                  <p style={{ margin: 0, fontSize: 12, color: '#64748b', lineHeight: 1.6 }}>علب مخملية أنيقة تحفظ الحجر وتجعله جاهزاً للإهداء</p>
+                </div>
+
+              </div>
+            </section>
+
 
             {pages.filter((p) => p.placement === 'top').map((p) => (
               <button key={p.id} type="button" className="page-teaser" onClick={() => openPage(p.slug)}><span>{p.title}</span><ArrowLeft size={16} /></button>

@@ -259,4 +259,234 @@ export function App() {
                 </div>
               </section>
             )}
+            <section className="content-section">
+              <div className="section-heading"><h2>أحدث النوادر</h2><button type="button" onClick={() => openCategory('الكل')}>الكل</button></div>
+              <div className="product-grid">
+                {products.map((p) => (
+                  <article key={p.id} className="product-card">
+                    <div className="product-image-wrap" onClick={() => setSelected(p)}>
+                      <img src={p.image} alt={p.name} />
+                      <button type="button" className="quick-add" onClick={(e) => { e.stopPropagation(); addToCart(p); }}>+ السلة</button>
+                    </div>
+                    <div className="product-info">
+                      <button type="button" className="product-name" onClick={() => setSelected(p)}>{p.name}</button>
+                      <div className="price-row"><strong>{formatPrice(p.price)}</strong><button type="button" onClick={() => setWishlist((w) => w.includes(p.id) ? w.filter((x) => x !== p.id) : [...w, p.id])}><Heart size={16} fill={wishlist.includes(p.id) ? '#D4AF37' : 'none'} /></button></div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+
+            <section className="content-section" style={{ background: '#FAF7F2', borderRadius: 16, padding: 18 }}>
+              <div className="section-heading"><div><span className="eyebrow">عملاء سبأ</span><h2>ثقة واقتناء</h2></div></div>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 12 }}>
+                {reviews.map((r) => (
+                  <div key={r.id} style={{ background: '#fff', padding: 14, borderRadius: 12, border: '1px solid #eee' }}>
+                    <div style={{ display: 'flex', color: '#D4AF37' }}>{Array.from({ length: r.rating }).map((_, i) => <Star key={i} size={14} fill="#D4AF37" />)}</div>
+                    <p style={{ fontSize: 14, color: '#333' }}>{r.comment}</p>
+                    <div style={{ fontSize: 12, color: '#666' }}><b>{r.name}</b> — {r.city} ({r.stone})</div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section className="newsletter">
+              <div><span className="eyebrow">أخبار القطع النادرة تصل إلى بريدك أولاً</span><h2>كن أول من يعرف</h2></div>
+              <form onSubmit={(e: FormEvent) => {
+                e.preventDefault();
+                if (!emailInput.trim()) return;
+                if (!subscribers.includes(emailInput.trim())) setSubscribers([emailInput.trim(), ...subscribers]);
+                setEmailInput('');
+                setToast('تم تسجيل بريدك بنجاح! أهلاً بك في نخبة أحجار سبأ');
+              }}>
+                <input type="email" required placeholder="أدخل بريدك الإلكتروني" value={emailInput} onChange={(e) => setEmailInput(e.target.value)} />
+                <button type="submit" className="gold-button">انضم إلى سبأ <ArrowLeft size={16} /></button>
+              </form>
+            </section>
+          </div>
+        ) : tab === 'categories' ? (
+          <div className="catalog-page">
+            <div style={{ display: 'flex', gap: 8, overflowX: 'auto', paddingBottom: 10 }}>
+              {['الكل', ...categories.map((c) => c.name)].map((c) => (
+                <button key={c} type="button" onClick={() => setCatFilter(c)} className={catFilter === c ? 'gold-button' : 'ghost-button'}>{c}</button>
+              ))}
+            </div>
+            <div className="product-grid">
+              {filtered.map((p) => (
+                <article key={p.id} className="product-card">
+                  <div className="product-image-wrap" onClick={() => setSelected(p)}><img src={p.image} alt={p.name} /></div>
+                  <div className="product-info">
+                    <button type="button" className="product-name" onClick={() => setSelected(p)}>{p.name}</button>
+                    <div className="price-row"><strong>{formatPrice(p.price)}</strong><button type="button" onClick={() => addToCart(p)}>+ السلة</button></div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        ) : tab === 'cart' ? (
+          <div className="catalog-page" style={{ display: 'grid', gap: 12 }}>
+            <h2>سلة المقتنيات ({cartCount})</h2>
+            {cart.map((i) => (
+              <div key={i.id} style={{ display: 'flex', alignItems: 'center', gap: 10, background: '#fff', padding: 10, borderRadius: 12 }}>
+                <img src={i.image} alt="" style={{ width: 60, height: 60, borderRadius: 8, objectFit: 'cover' }} />
+                <div style={{ flex: 1 }}><strong>{i.name}</strong><div>{formatPrice(i.price * i.quantity)}</div></div>
+                <button type="button" onClick={() => setCart(cart.map((x) => x.id === i.id ? { ...x, quantity: Math.max(1, x.quantity - 1) } : x))}><Minus size={14} /></button>
+                <span>{i.quantity}</span>
+                <button type="button" onClick={() => setCart(cart.map((x) => x.id === i.id ? { ...x, quantity: x.quantity + 1 } : x))}><Plus size={14} /></button>
+                <button type="button" onClick={() => setCart(cart.filter((x) => x.id !== i.id))}><Trash2 size={16} /></button>
+              </div>
+            ))}
+            {cart.length > 0 && (
+              <>
+                <div style={{ background: '#fff', padding: 14, borderRadius: 12 }}><strong>الإجمالي: {formatPrice(cartTotal)}</strong></div>
+                {!checkout ? <button type="button" className="gold-button" onClick={() => setCheckout(true)}>الطلب عبر واتساب</button> : (
+                  <form onSubmit={(e) => {
+                    e.preventDefault();
+                    const order: Order = { id: `SABA-${Date.now().toString().slice(-4)}`, date: new Date().toLocaleDateString('ar-SA'), customer: cust, items: cart, total: cartTotal, status: 'قيد المراجعة' };
+                    setOrders([order, ...orders]);
+                    const msg = `طلب جديد من ${settings.storeName}\n${cart.map((x) => `- ${x.name} (×${x.quantity})`).join('\n')}\nالإجمالي: ${formatPrice(cartTotal)}\nالاسم: ${cust.name} | العنوان: ${cust.location}`;
+                    setCart([]);
+                    window.open(whatsappLink(settings.whatsapp, msg), '_blank');
+                  }} style={{ display: 'grid', gap: 8, background: '#fff', padding: 14, borderRadius: 12 }}>
+                    <input required placeholder="الاسم" value={cust.name} onChange={(e) => setCust({ ...cust, name: e.target.value })} />
+                    <input required placeholder="الدولة والمدينة" value={cust.location} onChange={(e) => setCust({ ...cust, location: e.target.value })} />
+                    <input required placeholder="رقم الواتساب" value={cust.phone} onChange={(e) => setCust({ ...cust, phone: e.target.value })} />
+                    <button type="submit" className="whatsapp-button">إرسال الطلب عبر واتساب</button>
+                  </form>
+                )}
+              </>
+            )}
+          </div>
+        ) : (
+          <div className="catalog-page"><h2>المفضلة ({wishlist.length})</h2></div>
+        )}
+      </main>
+      <footer style={{ background: '#0B0B0B', color: '#f8fafc', padding: '36px 20px 96px', marginTop: 32, borderTop: '2px solid #D4AF37' }}>
+        <div style={{ maxWidth: 1100, margin: '0 auto', display: 'grid', gap: 28 }}>
+          <div style={{ textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
+            {settings.logo ? <img src={settings.logo} alt={settings.storeName} style={{ height: 54, objectFit: 'contain' }} /> : <Crown size={34} color="#D4AF37" />}
+            <h3 style={{ margin: 0, fontSize: 18, color: '#D4AF37' }}>{settings.storeName}</h3>
+            <p style={{ margin: 0, fontSize: 13, color: '#cbd5e1', maxWidth: 460, lineHeight: 1.7 }}>
+              وجهتك الأولى لاقتناء أندر الأحجار الكريمة والعقيق اليماني الأصيل والخواتم الملكية بضمان الجودة والأصالة 100%.
+            </p>
+          </div>
+
+          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 16, borderTop: '1px solid #1e293b', borderBottom: '1px solid #1e293b', padding: '14px 0' }}>
+            <button type="button" onClick={() => { setPageSlug(null); setTab('home'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} style={{ background: 'none', border: 'none', color: '#e2e8f0', fontSize: 13, cursor: 'pointer' }}>الرئيسية</button>
+            <button type="button" onClick={() => openCategory('الكل')} style={{ background: 'none', border: 'none', color: '#e2e8f0', fontSize: 13, cursor: 'pointer' }}>جميع المنتجات</button>
+            {pages.map((p) => (
+              <button key={p.id} type="button" onClick={() => openPage(p.slug)} style={{ background: 'none', border: 'none', color: '#e2e8f0', fontSize: 13, cursor: 'pointer' }}>{p.title}</button>
+            ))}
+            <a href={whatsappLink(settings.whatsapp, 'مرحباً أحجار سبأ، أود التواصل مع خدمة العملاء')} target="_blank" rel="noreferrer" style={{ color: '#25D366', fontSize: 13, textDecoration: 'none', fontWeight: 600 }}>تواصل واتساب</a>
+          </div>
+
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
+            <div style={{ background: '#ffffff', color: '#0f172a', padding: '10px 20px', borderRadius: 12, display: 'inline-flex', alignItems: 'center', gap: 12, boxShadow: '0 4px 12px rgba(0,0,0,0.25)' }}>
+              <div style={{ width: 38, height: 38, borderRadius: 10, background: '#0f766e', color: '#fff', display: 'grid', placeItems: 'center', flexShrink: 0 }}>
+                <ShieldCheck size={24} />
+              </div>
+              <div style={{ textAlign: 'right' }}>
+                <div style={{ fontSize: 11, color: '#64748b', fontWeight: 600 }}>متجر موثّق ومعتمد لدى</div>
+                <div style={{ fontSize: 14, fontWeight: 800, color: '#0f172a' }}>منصة العمل الحر • المركز السعودي للأعمال</div>
+              </div>
+            </div>
+          </div>
+
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}>
+            <span style={{ fontSize: 12, color: '#94a3b8' }}>وسائل دفع آمنة ومعتمدة</span>
+            <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 8 }}>
+              <span style={{ background: '#fff', color: '#0072CE', padding: '5px 12px', borderRadius: 6, fontSize: 12, fontWeight: 800, letterSpacing: 0.5 }}>mada | مدى</span>
+              <span style={{ background: '#fff', color: '#1A1F71', padding: '5px 12px', borderRadius: 6, fontSize: 12, fontWeight: 900, fontStyle: 'italic' }}>VISA</span>
+              <span style={{ background: '#fff', color: '#EB001B', padding: '5px 12px', borderRadius: 6, fontSize: 12, fontWeight: 800, display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                <span style={{ width: 10, height: 10, borderRadius: '50%', background: '#EB001B', display: 'inline-block' }} />
+                <span style={{ width: 10, height: 10, borderRadius: '50%', background: '#F79E1B', marginRight: -6, display: 'inline-block' }} />
+                <span style={{ color: '#0f172a', marginRight: 4 }}>Mastercard</span>
+              </span>
+              <span style={{ background: '#fff', color: '#000', padding: '5px 12px', borderRadius: 6, fontSize: 12, fontWeight: 800 }}> Pay</span>
+            </div>
+          </div>
+
+          <div style={{ display: 'flex', justifyContent: 'center', gap: 12 }}>
+            {settings.tiktok && (
+              <a href={settings.tiktok} target="_blank" rel="noreferrer" aria-label="TikTok" style={{ width: 36, height: 36, borderRadius: '50%', border: '1px solid #334155', display: 'grid', placeItems: 'center', color: '#f8fafc' }}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" /></svg>
+              </a>
+            )}
+            {settings.snapchat && (
+              <a href={settings.snapchat} target="_blank" rel="noreferrer" aria-label="Snapchat" style={{ width: 36, height: 36, borderRadius: '50%', border: '1px solid #334155', display: 'grid', placeItems: 'center', color: '#f8fafc' }}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 3c-2.8 0-5 2.2-5 5v2.5c-.6.2-1.5.5-1.5 1.2 0 .6.8.9 1.4 1.1-.4 1.8-1.9 3.2-3.4 3.7.5.8 1.8 1.2 3.2 1.3.3.7.8 1.7 1.8 1.7.8 0 1.6-.5 3.5-.5s2.7.5 3.5.5c1 0 1.5-1 1.8-1.7 1.4-.1 2.7-.5 3.2-1.3-1.5-.5-3-1.9-3.4-3.7.6-.2 1.4-.5 1.4-1.1 0-.7-.9-1-1.5-1.2V8c0-2.8-2.2-5-5-5z" /></svg>
+              </a>
+            )}
+            {settings.instagram && (
+              <a href={settings.instagram} target="_blank" rel="noreferrer" aria-label="Instagram" style={{ width: 36, height: 36, borderRadius: '50%', border: '1px solid #334155', display: 'grid', placeItems: 'center', color: '#f8fafc' }}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="2" y="2" width="20" height="20" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" /></svg>
+              </a>
+            )}
+          </div>
+
+          <div style={{ textAlign: 'center', fontSize: 12, color: '#64748b' }}>
+            جميع الحقوق محفوظة © {new Date().getFullYear()} {settings.storeName}
+          </div>
+        </div>
+      </footer>
+
+      <nav className="bottom-nav">
+        <button type="button" className={tab === 'home' ? 'active' : ''} onClick={() => { setPageSlug(null); setTab('home'); }}><Home size={20} /><span>الرئيسية</span></button>
+        <button type="button" className={tab === 'categories' ? 'active' : ''} onClick={() => { setPageSlug(null); setTab('categories'); }}><LayoutDashboard size={20} /><span>الأقسام</span></button>
+        <button type="button" className={tab === 'cart' ? 'active' : ''} onClick={() => { setPageSlug(null); setTab('cart'); }}><ShoppingCart size={20} /><span>السلة ({cartCount})</span></button>
+        <button type="button" className={tab === 'wishlist' ? 'active' : ''} onClick={() => { setPageSlug(null); setTab('wishlist'); }}><Heart size={20} /><span>المفضلة</span></button>
+      </nav>
+
+      {selected && (
+        <div className="modal-backdrop product-modal-backdrop">
+          <div className="product-modal">
+            <button type="button" onClick={() => setSelected(null)} className="modal-close"><X size={21} /></button>
+            <img src={selected.image} alt={selected.name} style={{ width: '100%', maxHeight: 300, objectFit: 'cover', borderRadius: 12 }} />
+            <div className="detail-copy">
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: '#FEF2F2', color: '#B91C1C', padding: '4px 10px', borderRadius: 99, fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
+                <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#DC2626', display: 'inline-block' }} />
+                <span>يشاهد هذه القطعة حالياً {Math.floor(Math.random() * 5) + 3} أشخاص</span>
+              </div>
+              <h2>{selected.name}</h2>
+              <strong>{formatPrice(selected.price)}</strong>
+              <p style={{ color: '#444', lineHeight: 1.7 }}>{selected.description || 'قطعة مختارة بعناية فائقة من نوادر أحجار سبأ.'}</p>
+              <p style={{ fontSize: 13, color: '#666' }}>الوزن: {selected.specs.weight} | المنشأ: {selected.specs.origin}</p>
+              <div className="detail-actions">
+                <button type="button" className="gold-button" onClick={() => { addToCart(selected); setSelected(null); }}>إضافة إلى السلة</button>
+                <button type="button" className="whatsapp-button" onClick={() => window.open(whatsappLink(settings.whatsapp, `أرغب بطلب: ${selected.name}`), '_blank')}>طلب عبر واتساب</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <a
+        href={whatsappLink(settings.whatsapp, 'مرحباً أحجار سبأ، أحتاج مساعدة')}
+        target="_blank"
+        rel="noreferrer"
+        aria-label="تواصل واتساب"
+        style={{
+          position: 'fixed',
+          bottom: 76,
+          left: 16,
+          width: 52,
+          height: 52,
+          borderRadius: '50%',
+          background: '#25D366',
+          color: '#ffffff',
+          display: 'grid',
+          placeItems: 'center',
+          boxShadow: '0 4px 14px rgba(37, 211, 102, 0.45)',
+          zIndex: 9990,
+        }}
+      >
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12.03 2a9.93 9.93 0 0 0-8.45 15.13L2 22l5.02-1.54A9.93 9.93 0 1 0 12.03 2zm5.8 14.12c-.24.68-1.4 1.3-1.95 1.38-.5.08-1.14.11-1.84-.11-.43-.14-.98-.32-1.68-.62-2.95-1.28-4.88-4.26-5.03-4.46-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.24.59.83 2.03.9 2.18.08.15.13.32.03.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.34.07.12.07.71-.17 1.39z" />
+        </svg>
+      </a>
+
+      {toast && <div className="toast"><Check size={16} /> {toast}</div>}
+    </div>
+  );
+}
 

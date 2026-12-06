@@ -180,7 +180,8 @@ export function AdminPanel({
               <input type="text" placeholder="اسم المتجر" value={sName} onChange={(e) => setSName(e.target.value)} style={{ padding: 10, borderRadius: 8, border: '1px solid #ddd' }} />
               <input type="text" placeholder="رقم الواتساب" value={sWa} onChange={(e) => setSWa(e.target.value)} style={{ padding: 10, borderRadius: 8, border: '1px solid #ddd' }} />
               <input type="url" placeholder="رابط حساب انستقرام (اختياري)" value={sInsta} onChange={(e) => setSInsta(e.target.value)} style={{ padding: 10, borderRadius: 8, border: '1px solid #ddd' }} />
-              <input type="url" placeholder="رابط حساب تيك توك (اختياري)" value={sTiktok} onChange={(e) => setSTiktok(e.target.value)} style={{ padding: 10, borderRadius: 8, border: '1px solid #ddd' }} />
+                          <input type="url" placeholder="رابط حساب فيسبوك (اختياري)" value={sFb} onChange={(e) => setSFb(e.target.value)} style={{ padding: 10, borderRadius: 8, border: '1px solid #ddd' }} />
+                          <input type="url" placeholder="رابط حساب تيك توك (اختياري)" value={sTiktok} onChange={(e) => setSTiktok(e.target.value)} style={{ padding: 10, borderRadius: 8, border: '1px solid #ddd' }} />
               <input type="url" placeholder="رابط حساب سناب شات (اختياري)" value={sSnap} onChange={(e) => setSSnap(e.target.value)} style={{ padding: 10, borderRadius: 8, border: '1px solid #ddd' }} />
               <input type="text" placeholder="شريط الإعلانات (افصل بـ |)" value={annText} onChange={(e) => setAnnText(e.target.value)} style={{ padding: 10, borderRadius: 8, border: '1px solid #ddd' }} />
               <input type="text" placeholder="كلمة مرور المدير الجديدة" value={sPass} onChange={(e) => setSPass(e.target.value)} style={{ padding: 10, borderRadius: 8, border: '1px solid #ddd' }} />

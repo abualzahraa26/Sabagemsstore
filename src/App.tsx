@@ -113,11 +113,18 @@ export function App() {
             </button>
           </div>
         </div>
+        
+        {showSearch && (
+          <div className="search-drawer">
+            <Search size={18} />
+            <input type="search" placeholder="ابحث عن عقيق، زمرد، خاتم..." value={search} onChange={(e) => { setSearch(e.target.value); setTab('categories'); }} />
+          </div>
+        )}
+      </header>
+                    {menuOpen && (
+                  <div onClick={() => setMenuOpen(false)} style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, width: '100vw', height: '100dvh', background: 'rgba(0,0,0,0.55)', zIndex: 999999, display: 'flex', justifyContent: 'flex-start' }}>
+          <aside onClick={(e) => e.stopPropagation()} style={{ width: '82%', maxWidth: 330, height: '100dvh', background: '#ffffff', color: '#1e293b', display: 'flex', flexDirection: 'column', overflowY: 'auto', boxShadow: '-4px 0 24px rgba(0,0,0,0.25)', position: 'relative', zIndex: 1000000 }}>
 
-
-        {menuOpen && (
-          <div onClick={() => setMenuOpen(false)} style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.45)', zIndex: 9998, display: 'flex', justifyContent: 'flex-start' }}>
-            <aside onClick={(e) => e.stopPropagation()} style={{ width: '82%', maxWidth: 330, height: '100%', background: '#ffffff', color: '#1e293b', display: 'flex', flexDirection: 'column', overflowY: 'auto', boxShadow: '-4px 0 24px rgba(0,0,0,0.15)' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '18px 20px', borderBottom: '1px solid #f1f5f9' }}>
                 <button type="button" onClick={() => setMenuOpen(false)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#334155', padding: 4 }}>
                   <X size={24} />
@@ -168,16 +175,7 @@ export function App() {
                   </div>
                   <span style={{ fontWeight: 600, color: '#0f172a' }}>السعودية • عربي</span>
                 </div>
-
-
-        {showSearch && (
-          <div className="search-drawer">
-            <Search size={18} />
-            <input type="search" placeholder="ابحث عن عقيق، زمرد، خاتم..." value={search} onChange={(e) => { setSearch(e.target.value); setTab('categories'); }} />
-          </div>
-        )}
-      </header>
-              
+  
                 <div style={{ display: 'flex', alignItems: 'center', gap: 12, paddingTop: 8 }}>
                   {settings.tiktok && (
                     <a href={settings.tiktok} target="_blank" rel="noreferrer" aria-label="TikTok" style={{ width: 36, height: 36, borderRadius: '50%', border: '1px solid #cbd5e1', display: 'grid', placeItems: 'center', color: '#0f172a' }}>

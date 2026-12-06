@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
-import { ArrowLeft, ArrowRight, BadgeCheck, Check, Crown, Gem, Heart, Home, LayoutDashboard, Menu, Minus, Plus, Search, ShoppingBag, ShoppingCart, Sparkles, Star, Trash2, Truck, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BadgeCheck, Check, Crown, Gem, Globe, Heart, Home, LayoutDashboard, Menu, Minus, Plus, Search, ShieldCheck, ShoppingBag, ShoppingCart, Sparkles, Star, Trash2, Truck, User, X } from 'lucide-react';
 import { AdminPanel } from './AdminPanel';
 import { defaultPages, defaultSettings, defaultSlides, formatPrice, initialCategories, initialProducts, initialReviews, whatsappLink, type CartItem, type Category, type HeroSlide, type Order, type Product, type ReviewItem, type StorePage, type StoreSettings } from './storeData';
 

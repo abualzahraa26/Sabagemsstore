@@ -456,26 +456,32 @@ export function App() {
         <button type="button" className={tab === 'cart' ? 'active' : ''} onClick={() => { setPageSlug(null); setTab('cart'); }}><ShoppingCart size={20} />{cartCount > 0 && <em>{cartCount}</em>}<span>السلة</span></button>
         <button type="button" className={tab === 'wishlist' ? 'active' : ''} onClick={() => { setPageSlug(null); setTab('wishlist'); }}><Heart size={20} /><span>المفضلة</span></button>
       </nav>
-
-            {selected && (
+       {selected && (
         <div className="modal-backdrop product-modal-backdrop">
           <div className="product-modal">
             <button type="button" onClick={() => setSelected(null)} className="modal-close"><X size={21} /></button>
             <img src={selected.image} alt={selected.name} style={{ width: '100%', maxHeight: 300, objectFit: 'cover', borderRadius: 12 }} />
             <div className="detail-copy">
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: '#FEF2F2', color: '#B91C1C', padding: '5px 10px', borderRadius: 20, fontSize: 12, fontWeight: 700, width: 'fit-content' }}>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: '#FEF2F2', color: '#B91C1C', padding: '4px 10px', borderRadius: 99, fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
                 <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#DC2626', display: 'inline-block' }} />
                 <span>يشاهد هذه القطعة حالياً {Math.floor(Math.random() * 5) + 3} أشخاص</span>
               </div>
               <h2>{selected.name}</h2>
               <strong>{formatPrice(selected.price)}</strong>
-              <p style={{ color: '#444', lineHeight: 1.7 }}>{selected.description || 'قطعة طبيعية أصلية 100% مختارة بعناية فائقة من نوادر أحجار سبأ.'}</p>
+              <p style={{ color: '#444', lineHeight: 1.7 }}>{selected.description || 'قطعة مختارة بعناية فائقة من نوادر أحجار سبأ.'}</p>
               <p style={{ fontSize: 13, color: '#666' }}>الوزن: {selected.specs.weight} | المنشأ: {selected.specs.origin}</p>
               <div className="detail-actions">
-                <button type="button" className="gold-button" onClick={() => { addToCart(selected); setSelected(null); }}>أضف إلى السلة</button>
-                <button type="button" className="whatsapp-button" onClick={() => window.open(whatsappLink(settings.whatsapp, `مرحباً ${settings.storeName}، أرغب في طلب: ${selected.name} (${formatPrice(selected.price)})`), '_blank')}>اطلب واتساب</button>
-                   {/* زر الواتساب العائم */}
-      <a href={whatsappLink(settings.whatsapp, 'مرحباً أحجار سبأ، أحتاج مساعدة')}
+                <button type="button" className="gold-button" onClick={() => { addToCart(selected); setSelected(null); }}>إضافة إلى السلة</button>
+                <button type="button" className="whatsapp-button" onClick={() => window.open(whatsappLink(settings.whatsapp, `أرغب بطلب: ${selected.name}`), '_blank')}>طلب عبر واتساب</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* زر الواتساب العائم */}
+      <a
+        href={whatsappLink(settings.whatsapp, 'مرحباً أحجار سبأ، أحتاج مساعدة')}
         target="_blank"
         rel="noreferrer"
         aria-label="تواصل واتساب"
@@ -498,10 +504,8 @@ export function App() {
           <path d="M12.03 2a9.93 9.93 0 0 0-8.45 15.13L2 22l5.02-1.54A9.93 9.93 0 1 0 12.03 2zm5.8 14.12c-.24.68-1.4 1.3-1.95 1.38-.5.08-1.14.11-1.84-.11-.43-.14-.98-.32-1.68-.62-2.95-1.28-4.88-4.26-5.03-4.46-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.24.59.83 2.03.9 2.18.08.15.13.32.03.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.34.07.12.07.71-.17 1.39z" />
         </svg>
       </a>
+    </div>
+  );
+}
 
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
 

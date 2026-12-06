@@ -21,6 +21,7 @@ export type StoreSettings = {
   whatsapp: string;
   instagram?: string;
   tiktok?: string;
+  facebook?: string;
   snapchat?: string;
   shippingThreshold: number;
   announcement: string[];

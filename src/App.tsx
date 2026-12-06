@@ -198,37 +198,79 @@ export function App() {
           </div>
         ) : tab === 'home' ? (
           <div className="home-page">
-            <section className="hero-section" style={{ backgroundImage: `linear-gradient(90deg, rgba(11,11,11,.95), rgba(11,11,11,.3)), url(${slide.image})` }}>
+                        {/* البانر العلوي المتحرك */}
+            <section className="hero-section" style={{ backgroundImage: `linear-gradient(90deg, rgba(11,11,11,.92), rgba(11,11,11,.45)), url(${slide.image})`, transition: 'background-image 0.7s ease-in-out', position: 'relative' }}>
               <div className="hero-copy">
                 <span className="eyebrow"><Crown size={15} /> مختارات سبأ الملكية</span>
                 <h1>{slide.title}</h1>
                 <p>{slide.subtitle}</p>
-                <button type="button" className="gold-button" onClick={() => openCategory('الكل')}>{slide.cta} <ArrowLeft size={17} /></button>
+                <button type="button" className="gold-button" onClick={() => openCategory('الكل')}>{slide.cta} <ArrowLeft size={16} /></button>
               </div>
+              {activeSlides.length > 1 && (
+                <div style={{ position: 'absolute', bottom: 14, left: '50%', transform: 'translateX(-50%)', display: 'flex', gap: 6 }}>
+                  {activeSlides.map((s, idx) => (
+                    <button key={s.id} type="button" onClick={() => setSlideIdx(idx)} aria-label={`شريحة ${idx + 1}`} style={{ width: slideIdx % activeSlides.length === idx ? 22 : 8, height: 8, borderRadius: 99, border: 'none', background: slideIdx % activeSlides.length === idx ? '#D4AF37' : 'rgba(255,255,255,0.45)', transition: 'all 0.3s', cursor: 'pointer' }} />
+                  ))}
+                </div>
+              )}
             </section>
 
             <div className="trust-strip">
-              <span><BadgeCheck size={20} /><b>طبيعي 100%</b></span>
-              <span><Truck size={20} /><b>شحن آمن</b></span>
-              <span><Gem size={20} /><b>اختيار خبير</b></span>
+              <span><BadgeCheck size={20} /> <b>100% طبيعي</b></span>
+              <span><Truck size={20} /> <b>شحن آمن</b></span>
+              <span><Gem size={20} /> <b>اختيار خبير</b></span>
             </div>
 
             {pages.filter((p) => p.placement === 'top').map((p) => (
               <button key={p.id} type="button" className="page-teaser" onClick={() => openPage(p.slug)}><span>{p.title}</span><ArrowLeft size={16} /></button>
             ))}
 
+            {/* صور أقسام المتجر بشكل دائري */}
             <section className="content-section">
-              <div className="section-heading"><h2>تصفح حسب القسم</h2></div>
-              <div className="category-grid">
+              <div className="section-heading"><h2>تسوق حسب القسم</h2></div>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(110px, 1fr))', gap: 16, textAlign: 'center' }}>
                 {categories.map((c) => (
-                  <button key={c.id} type="button" className="category-card" onClick={() => openCategory(c.name)}>
-                    <img src={c.image} alt={c.name} />
-                    <span><strong>{c.name}</strong><small>{c.subtitle}</small></span>
-                    <ArrowLeft size={16} />
+                  <button key={c.id} type="button" onClick={() => openCategory(c.name)} style={{ background: 'none', border: 'none', cursor: 'pointer', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, padding: 6 }}>
+                    <div style={{ width: 96, height: 96, borderRadius: '50%', padding: 3, border: '2px solid #D4AF37', boxShadow: '0 4px 12px rgba(0,0,0,0.08)', overflow: 'hidden', background: '#fff' }}>
+                      <img src={c.image} alt={c.name} style={{ width: '100%', height: '100%', borderRadius: '50%', objectFit: 'cover' }} />
+                    </div>
+                    <strong style={{ fontSize: 14, color: '#0f172a' }}>{c.name}</strong>
+                    <small style={{ fontSize: 11, color: '#64748b', marginTop: -4 }}>{c.subtitle}</small>
                   </button>
                 ))}
               </div>
             </section>
+
+            {/* بانر متحرك أسفل أقسام المتجر */}
+            {activeSlides.length > 0 && (
+              <section className="content-section" style={{ paddingTop: 0 }}>
+                <div
+                  onClick={() => openCategory('الكل')}
+                  style={{
+                    position: 'relative',
+                    height: 150,
+                    borderRadius: 16,
+                    overflow: 'hidden',
+                    cursor: 'pointer',
+                    backgroundImage: `linear-gradient(90deg, rgba(11,11,11,0.85), rgba(11,11,11,0.25)), url(${activeSlides[(slideIdx + 1) % activeSlides.length].image})`,
+                    backgroundSize: 'cover',
+                    backgroundPosition: 'center',
+                    transition: 'background-image 0.7s ease-in-out',
+                    display: 'flex',
+                    alignItems: 'center',
+                    padding: '0 22px',
+                    color: '#fff',
+                  }}
+                >
+                  <div>
+                    <span style={{ fontSize: 11, color: '#D4AF37', fontWeight: 700 }}>عروض مختارة</span>
+                    <h3 style={{ margin: '4px 0', fontSize: 18 }}>{activeSlides[(slideIdx + 1) % activeSlides.length].title}</h3>
+                    <p style={{ margin: 0, fontSize: 12, opacity: 0.85 }}>{activeSlides[(slideIdx + 1) % activeSlides.length].subtitle}</p>
+                  </div>
+                </div>
+              </section>
+            )}
+
 
             <section className="content-section">
               <div className="section-heading"><h2>أحدث النوادر</h2><button type="button" onClick={() => openCategory('الكل')}>عرض الكل <ArrowLeft size={15} /></button></div>

@@ -32,6 +32,7 @@ export const imageUrls = {
   amber: 'https://pexels.com',
 };
 
+
 export const initialCategories: Category[] = [
   { id: 'agate', name: 'العقيق اليماني', subtitle: 'حكاية الأرض', image: imageUrls.red },
   { id: 'rings', name: 'خواتم رجالي', subtitle: 'هيبة التفاصيل', image: imageUrls.silver },

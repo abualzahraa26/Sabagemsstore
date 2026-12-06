@@ -59,6 +59,7 @@ export function App() {
     const timer = setInterval(() => setSlideIdx((i) => (i + 1) % list.length), 4000);
     return () => clearInterval(timer);
   }, [slides]);
+  const [stripPaused, setStripPaused] = useState(false);
 
   if (window.location.pathname.startsWith('/admin')) {
     return <AdminPanel categories={categories} setCategories={setCategories} products={products} setProducts={setProducts} orders={orders} setOrders={setOrders} settings={settings} setSettings={setSettings} pages={pages} setPages={setPages} slides={slides} setSlides={setSlides} reviews={reviews} setReviews={setReviews} subscribers={subscribers} />;
@@ -282,6 +283,77 @@ export function App() {
                 ))}
               </div>
             </section>
+            {/* شريط صور المنتجات المتحرك التفاعلي */}
+            {products.length > 0 && (
+              <section className="content-section" style={{ paddingTop: 4 }}>
+                <div className="section-heading" style={{ marginBottom: 12 }}>
+                  <div>
+                    <span className="eyebrow">معرض سبأ المباشر</span>
+                    <h2 style={{ margin: 0 }}>مختارات تتحرك أمامك</h2>
+                  </div>
+                  <small style={{ color: '#64748b', fontSize: 12 }}>اضغط على القطعة للتفاصيل</small>
+                </div>
+
+                <style>{`
+                  @keyframes sabaMarquee {
+                    0% { transform: translateX(0); }
+                    100% { transform: translateX(50%); }
+                  }
+                  .saba-strip-track {
+                    display: flex;
+                    gap: 12px;
+                    width: max-content;
+                    animation: sabaMarquee 26s linear infinite;
+                  }
+                  .saba-strip-track.paused {
+                    animation-play-state: paused;
+                  }
+                `}</style>
+
+                <div
+                  onMouseEnter={() => setStripPaused(true)}
+                  onMouseLeave={() => setStripPaused(false)}
+                  onTouchStart={() => setStripPaused(true)}
+                  onTouchEnd={() => setTimeout(() => setStripPaused(false), 3000)}
+                  style={{ overflowX: 'auto', paddingBottom: 8, scrollbarWidth: 'none' }}
+                >
+                  <div className={`saba-strip-track ${stripPaused ? 'paused' : ''}`}>
+                    {[...products, ...products].map((item, idx) => (
+                      <div
+                        key={`${item.id}-${idx}`}
+                        onClick={() => setSelected(item)}
+                        style={{
+                          width: 145,
+                          flexShrink: 0,
+                          background: '#ffffff',
+                          borderRadius: 14,
+                          overflow: 'hidden',
+                          border: '1px solid #EFE4CC',
+                          boxShadow: '0 4px 12px rgba(0,0,0,0.06)',
+                          cursor: 'pointer',
+                          textAlign: 'right',
+                        }}
+                      >
+                        <div style={{ position: 'relative', height: 135 }}>
+                          <img src={item.image} alt={item.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                          <span style={{ position: 'absolute', bottom: 6, right: 6, background: 'rgba(11,11,11,0.78)', color: '#D4AF37', fontSize: 11, fontWeight: 700, padding: '2px 8px', borderRadius: 99 }}>
+                            {formatPrice(item.price)}
+                          </span>
+                        </div>
+                        <div style={{ padding: '8px 10px' }}>
+                          <div style={{ fontSize: 12, fontWeight: 700, color: '#0f172a', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                            {item.name}
+                          </div>
+                          <div style={{ fontSize: 11, color: '#B8860B', marginTop: 2, fontWeight: 600 }}>
+                            عرض التفاصيل ←
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </section>
+            )}
 
             {activeSlides.length > 0 && (
               <section className="content-section" style={{ paddingTop: 0 }}>

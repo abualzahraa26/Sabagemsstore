@@ -45,6 +45,13 @@ export function App() {
     const t = setTimeout(() => setToast(''), 2500);
     return () => clearTimeout(t);
   }, [toast]);
+  const [slideIdx, setSlideIdx] = useState(0);
+  useEffect(() => {
+    const list = slides.length ? slides : defaultSlides;
+    if (list.length <= 1) return;
+    const timer = setInterval(() => setSlideIdx((i) => (i + 1) % list.length), 4000);
+    return () => clearInterval(timer);
+  }, [slides]);
 
   if (window.location.pathname.startsWith('/admin')) {
     return <AdminPanel categories={categories} setCategories={setCategories} products={products} setProducts={setProducts} orders={orders} setOrders={setOrders} settings={settings} setSettings={setSettings} pages={pages} setPages={setPages} slides={slides} setSlides={setSlides} reviews={reviews} setReviews={setReviews} subscribers={subscribers} />;
@@ -54,7 +61,9 @@ export function App() {
   const cartCount = cart.reduce((s, i) => s + i.quantity, 0);
   const cartTotal = cart.reduce((s, i) => s + i.price * i.quantity, 0);
   const activePage = pages.find((p) => p.slug === pageSlug);
-  const slide = slides[0] ?? defaultSlides[0];
+    const activeSlides = slides.length ? slides : defaultSlides;
+  const slide = activeSlides[slideIdx % activeSlides.length];
+
 
   const addToCart = (p: Product) => {
     setCart((items) => {

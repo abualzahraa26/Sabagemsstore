@@ -1,6 +1,6 @@
 export type Category = { id: string; name: string; subtitle: string; image: string };
 export type Product = {
-  id: string; name: string; category: string; subType: string; price: number; oldPrice?: number;
+  id: string; name: string; category: string; subType: string; price: number; oldPrice?: number;description?: string;
   image: string; gallery: string[]; rating: number; reviews: number; badge?: string; stock: number;
   specs: { weight: string; dimensions: string; origin: string; treatment: string; code: string };
   sizes: string[];
@@ -20,8 +20,7 @@ export type StoreSettings = {
   announcement: string[]; promoCodes: Record<string, number>;
   primary: string; accent: string; theme: string; adminEmail: string; adminPassword: string;
 };
-
-const pex = 'https://images.' + 'https://pexels.com';
+const pex = ['https:/', 'https://pexels.com', 'photos/'].join('/');
 export const imageUrls = {
   rings: pex + '35697086/pexels-photo-35697086.jpeg?auto=compress&cs=tinysrgb&w=800',
   red: pex + '5317735/pexels-photo-5317735.jpeg?auto=compress&cs=tinysrgb&w=800',
@@ -87,8 +86,11 @@ export function formatPrice(value: number) {
 }
 
 export function whatsappLink(number: string, text: string) {
-  return `https://wa.me{number.replace(/\D/g, '')}?text=${encodeURIComponent(text)}`;
+  const clean = number.replace(/\D/g, '');
+  const base = ['https:/', 'https://whatsapp.com', 'send?phone='].join('/');
+  return base + clean + '&text=' + encodeURIComponent(text);
 }
+
 
 export async function compressImage(file: File): Promise<string> {
   return new Promise((resolve, reject) => {

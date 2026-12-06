@@ -475,7 +475,7 @@ export function App() {
                 <button type="button" className="gold-button" onClick={() => { addToCart(selected); setSelected(null); }}>أضف إلى السلة</button>
                 <button type="button" className="whatsapp-button" onClick={() => window.open(whatsappLink(settings.whatsapp, `مرحباً ${settings.storeName}، أرغب في طلب: ${selected.name} (${formatPrice(selected.price)})`), '_blank')}>اطلب واتساب</button>
                    {/* زر الواتساب العائم */}
-      <ahref={whatsappLink(settings.whatsapp, 'مرحباً أحجار سبأ، أحتاج مساعدة')}
+      <a href={whatsappLink(settings.whatsapp, 'مرحباً أحجار سبأ، أحتاج مساعدة')}
         target="_blank"
         rel="noreferrer"
         aria-label="تواصل واتساب"

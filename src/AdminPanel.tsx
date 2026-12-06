@@ -190,6 +190,8 @@ export function AdminPanel({
               <button type="submit" className="gold-button"><Package size={16} /> حفظ الإعدادات</button>
             </form>
 
+</div>
+              )}
 
         {tab === 'content' && (
           <div style={{ display: 'grid', gap: 18 }}>
@@ -246,7 +248,7 @@ export function AdminPanel({
             </form>
           </div>
         )}
-        )}
+      
 
         {tab === 'products' && (
           <div style={{ display: 'grid', gap: 14 }}>

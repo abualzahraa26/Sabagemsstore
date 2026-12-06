@@ -169,6 +169,15 @@ export function App() {
                   <span style={{ fontWeight: 600, color: '#0f172a' }}>السعودية • عربي</span>
                 </div>
 
+
+        {showSearch && (
+          <div className="search-drawer">
+            <Search size={18} />
+            <input type="search" placeholder="ابحث عن عقيق، زمرد، خاتم..." value={search} onChange={(e) => { setSearch(e.target.value); setTab('categories'); }} />
+          </div>
+        )}
+      </header>
+              
                 <div style={{ display: 'flex', alignItems: 'center', gap: 12, paddingTop: 8 }}>
                   {settings.tiktok && (
                     <a href={settings.tiktok} target="_blank" rel="noreferrer" aria-label="TikTok" style={{ width: 36, height: 36, borderRadius: '50%', border: '1px solid #cbd5e1', display: 'grid', placeItems: 'center', color: '#0f172a' }}>
@@ -193,14 +202,6 @@ export function App() {
             </aside>
           </div>
         )}
-
-        {showSearch && (
-          <div className="search-drawer">
-            <Search size={18} />
-            <input type="search" placeholder="ابحث عن عقيق، زمرد، خاتم..." value={search} onChange={(e) => { setSearch(e.target.value); setTab('categories'); }} />
-          </div>
-        )}
-      </header>
       <main className="site-main">
         {activePage ? (
           <div className="custom-page">

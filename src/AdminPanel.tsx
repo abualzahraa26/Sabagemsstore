@@ -49,6 +49,7 @@ export function AdminPanel({
   const [sName, setSName] = useState(settings.storeName);
   const [sWa, setSWa] = useState(settings.whatsapp);
     const [sInsta, setSInsta] = useState(settings.instagram || '');
+    const [sFb, setSFb] = useState(settings.facebook || '');
   const [sTiktok, setSTiktok] = useState(settings.tiktok || '');
   const [sSnap, setSSnap] = useState(settings.snapchat || '');
   const [sPass, setSPass] = useState(settings.adminPassword);

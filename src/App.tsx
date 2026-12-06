@@ -163,11 +163,6 @@ export function App() {
                   <span>السلة</span>
                 </button>
 
-                <a href="/admin" style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 15, fontWeight: 600, color: '#1e293b', textDecoration: 'none' }}>
-                  <User size={20} />
-                  <span>تسجيل الدخول / الإدارة</span>
-                </a>
-
                           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: 14, color: '#475569' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                     <Globe size={19} />

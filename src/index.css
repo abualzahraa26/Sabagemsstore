@@ -515,3 +515,32 @@ img { display: block; max-width: 100%; }
   .detail-actions { grid-template-columns: 1fr; }
   .install-banner { right: 16px; bottom: 80px; }
 }
+/* ضبط مقاس الشعار وتنسيق الصفحات على الجوال */
+.brand-mark img {
+  width: 44px !important;
+  height: 44px !important;
+  max-width: 44px !important;
+  max-height: 44px !important;
+  object-fit: cover !important;
+  border-radius: 50% !important;
+  flex-shrink: 0 !important;
+}
+
+.site-main {
+  padding-top: 12px !important;
+  padding-bottom: 90px !important;
+}
+
+.catalog-page {
+  padding: 16px !important;
+}
+
+.catalog-page .gold-button,
+.catalog-page .dark-button {
+  padding: 8px 14px !important;
+  font-size: 13px !important;
+  white-space: nowrap !important;
+  min-height: unset !important;
+  height: auto !important;
+}
+

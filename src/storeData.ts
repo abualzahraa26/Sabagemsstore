@@ -21,16 +21,19 @@ export type StoreSettings = {
   primary: string; accent: string; theme: string; adminEmail: string; adminPassword: string;
 };
 
+const pex = 'https://images.' + 'https://pexels.com';
 export const imageUrls = {
-  rings: 'https://pexels.com',
-  red: 'https://pexels.com',
-  jade: 'https://pexels.com',
-  diamond: 'https://pexels.com',
-  goldRing: 'https://pexels.com',
-  gems: 'https://pexels.com',
-  silver: 'https://pexels.com',
-  amber: 'https://pexels.com',
+  rings: pex + '35697086/pexels-photo-35697086.jpeg?auto=compress&cs=tinysrgb&w=800',
+  red: pex + '5317735/pexels-photo-5317735.jpeg?auto=compress&cs=tinysrgb&w=800',
+  jade: pex + '7347433/pexels-photo-7347433.jpeg?auto=compress&cs=tinysrgb&w=800',
+  diamond: pex + '33343064/pexels-photo-33343064.jpeg?auto=compress&cs=tinysrgb&w=800',
+  goldRing: pex + '17368718/pexels-photo-17368718.jpeg?auto=compress&cs=tinysrgb&w=800',
+  gems: pex + '4611323/pexels-photo-4611323.jpeg?auto=compress&cs=tinysrgb&w=800',
+  silver: pex + '14930282/pexels-photo-14930282.jpeg?auto=compress&cs=tinysrgb&w=800',
+  amber: pex + '28856507/pexels-photo-28856507.jpeg?auto=compress&cs=tinysrgb&w=800',
 };
+
+
 
 
 export const initialCategories: Category[] = [

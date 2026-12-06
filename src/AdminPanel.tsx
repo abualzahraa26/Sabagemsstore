@@ -246,6 +246,7 @@ export function AdminPanel({
             </form>
           </div>
         )}
+        )}
 
         {tab === 'products' && (
           <div style={{ display: 'grid', gap: 14 }}>

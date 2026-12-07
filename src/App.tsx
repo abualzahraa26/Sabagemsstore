@@ -2,8 +2,51 @@ import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { ArrowLeft, ArrowRight, BadgeCheck, Check, Crown, Gem, Globe, Heart, Home, LayoutDashboard, Menu, Minus, Plus, Search, ShieldCheck, ShoppingBag, ShoppingCart, Sparkles, Star, Trash2, Truck, User, Video, Gift, X } from 'lucide-react';
 import { AdminPanel } from './AdminPanel';
 import { defaultPages, defaultSettings, defaultSlides, formatPrice, initialCategories, initialProducts, initialReviews, whatsappLink, type CartItem, type Category, type HeroSlide, type Order, type Product, type ReviewItem, type StorePage, type StoreSettings } from './storeData';
+const SB_URL = 'https://cueeouauhsfaaczxivrrsupabase.co';
+const SB_KEY = 'sb_publishable_WCTXe3MiQ0Pq-qxTn668hQ__QpS_yTz';
 
 function useStore<T>(key: string, init: T) {
+  const [val, setVal] = useState<T>(() => {
+    try { const s = localStorage.getItem(key); return s ? JSON.parse(s) : init; } catch { return init; }
+  });
+
+  useEffect(() => {
+    let active = true;
+    fetch(`${SB_URL}/rest/v1/store_state?key=eq.${encodeURIComponent(key)}&select=value`, {
+      headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` },
+    })
+      .then((r) => r.json())
+      .then((rows) => {
+        if (active && Array.isArray(rows) && rows.length > 0 && rows[0].value !== undefined) {
+          setVal(rows[0].value);
+          try { localStorage.setItem(key, JSON.stringify(rows[0].value)); } catch {}
+        }
+      })
+      .catch(() => {});
+    return () => { active = false; };
+  }, [key]);
+
+  const update = (next: T | ((prev: T) => T)) => {
+    setVal((prev) => {
+      const resolved = typeof next === 'function' ? (next as (p: T) => T)(prev) : next;
+      try { localStorage.setItem(key, JSON.stringify(resolved)); } catch {}
+      fetch(`${SB_URL}/rest/v1/store_state`, {
+        method: 'POST',
+        headers: {
+          apikey: SB_KEY,
+          Authorization: `Bearer ${SB_KEY}`,
+          'Content-Type': 'application/json',
+          Prefer: 'resolution=merge-duplicates',
+        },
+        body: JSON.stringify({ key, value: resolved }),
+      }).catch(() => {});
+      return resolved;
+    });
+  };
+
+  return [val, update] as const;
+}
+function useLocal<T>(key: string, init: T) {
   const [val, setVal] = useState<T>(() => {
     try { const s = localStorage.getItem(key); return s ? JSON.parse(s) : init; } catch { return init; }
   });
@@ -14,8 +57,8 @@ function useStore<T>(key: string, init: T) {
 export function App() {
   const [categories, setCategories] = useStore<Category[]>('saba-categories', initialCategories);
   const [products, setProducts] = useStore<Product[]>('saba-products', initialProducts);
-  const [cart, setCart] = useStore<CartItem[]>('saba-cart', []);
-  const [wishlist, setWishlist] = useStore<string[]>('saba-wishlist', []);
+const [cart, setCart] = useLocal<CartItem[]>('saba-cart', []);
+const [wishlist, setWishlist] = useLocal<string[]>('saba-wishlist', []);
   const [orders, setOrders] = useStore<Order[]>('saba-orders', []);
   const [settings, setSettings] = useStore<StoreSettings>('saba-settings', defaultSettings);
   const [pages, setPages] = useStore<StorePage[]>('saba-pages', defaultPages);

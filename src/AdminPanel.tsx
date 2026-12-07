@@ -157,7 +157,7 @@ export function AdminPanel({
                   setCategories([...categories, { id: `c-${Date.now()}`, name: catName.trim(), subtitle: catSub || 'مختارات سبأ', image: catImg }]);
                 }
                 setCatName(''); setCatSub('');
-                window.alert('تم حفظ القسم بنجاح!');
+                
               }} style={{ display: 'grid', gap: 8 }}>
                 <input type="text" required placeholder="اسم القسم" value={catName} onChange={(e) => setCatName(e.target.value)} style={{ padding: 10, borderRadius: 8, border: '1px solid #ddd' }} />
                 <input type="text" placeholder="وصف مختصر" value={catSub} onChange={(e) => setCatSub(e.target.value)} style={{ padding: 10, borderRadius: 8, border: '1px solid #ddd' }} />
@@ -196,7 +196,6 @@ export function AdminPanel({
                 adminPassword: sPass,
                 announcement: annText.split('|').map((s) => s.trim()).filter(Boolean),
               });
-              window.alert('تم حفظ الإعدادات وروابط التواصل بنجاح');
             }} style={{ background: '#fff', padding: 16, borderRadius: 14, display: 'grid', gap: 10 }}>
               <h3>الإعدادات العامة وروابط التواصل</h3>
               <input type="text" placeholder="اسم المتجر" value={sName} onChange={(e) => setSName(e.target.value)} style={{ padding: 10, borderRadius: 8, border: '1px solid #ddd' }} />
@@ -225,7 +224,7 @@ export function AdminPanel({
               const slug = (pSlug.trim() || `page-${Date.now().toString().slice(-4)}`).toLowerCase().replace(/\s+/g, '-');
               setPages([...pages, { id: `pg-${Date.now()}`, title: pTitle.trim(), slug, text: pText || pTitle, image: pImg, cta: 'العودة للمتجر', placement: pPlace }]);
               setPTitle(''); setPSlug(''); setPText('');
-              window.alert('تم حفظ الصفحة!');
+              
             }} style={{ background: '#fff', padding: 16, borderRadius: 14, display: 'grid', gap: 8 }}>
               <h3>إضافة صفحة جديدة (تظهر في القائمة الرئيسية)</h3>
               <input type="text" required placeholder="عنوان الصفحة" value={pTitle} onChange={(e) => setPTitle(e.target.value)} style={{ padding: 10, borderRadius: 8, border: '1px solid #ddd' }} />
@@ -255,7 +254,7 @@ export function AdminPanel({
               if (!revName.trim() || !revComment.trim()) return;
               setReviews([{ id: `r-${Date.now()}`, name: revName, city: revCity, rating: 5, comment: revComment, stone: revStone }, ...reviews]);
               setRevName(''); setRevComment('');
-              window.alert('تمت إضافة تقييم العميل!');
+              
             }} style={{ background: '#fff', padding: 16, borderRadius: 14, display: 'grid', gap: 8 }}>
               <h3>إدارة تقييمات العملاء في الواجهة</h3>
               <input type="text" required placeholder="اسم العميل" value={revName} onChange={(e) => setRevName(e.target.value)} style={{ padding: 10, borderRadius: 8, border: '1px solid #ddd' }} />
@@ -281,7 +280,7 @@ export function AdminPanel({
               if (!prodName || !prodPrice) return;
               setProducts([{ id: `p-${Date.now()}`, name: prodName, category: prodCat, subType: prodCat, price: Number(prodPrice), description: prodDesc, image: prodImg, gallery: [prodImg], rating: 5, reviews: 1, badge: 'جديد', stock: 5, specs: { weight: '12 قيراط', dimensions: '18 × 14 ملم', origin: 'اليمن', treatment: 'طبيعي 100%', code: `SG-${Date.now().toString().slice(-4)}` }, sizes: ['9', '10', '11'] }, ...products]);
               setProdName(''); setProdPrice(''); setProdDesc('');
-              window.alert('تمت إضافة المنتج!');
+              
             }} style={{ background: '#fff', padding: 16, borderRadius: 14, display: 'grid', gap: 8 }}>
               <h3>إضافة منتج جديد</h3>
               <input type="text" required placeholder="اسم المنتج" value={prodName} onChange={(e) => setProdName(e.target.value)} style={{ padding: 10, borderRadius: 8, border: '1px solid #ddd' }} />

@@ -86,30 +86,37 @@ export function AdminPanel({
     { id: 'orders' as AdminTab, label: 'الطلبات', icon: ClipboardList },
   ];
 
-      const onFile = async (e: any, setter: (url: string) => void) => {
+        const [uploading, setUploading] = useState(false);
+
+  const onFile = async (e: any, setter: (url: string) => void) => {
     const f = e.target.files?.[0];
     if (!f) return;
+    setUploading(true);
     try {
-      const ext = (f.name.split('.').pop() || 'jpg').toLowerCase();
-      const path = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}.${ext}`;
+      const compressedDataUrl = await compressImage(f);
+      const blob = await (await fetch(compressedDataUrl)).blob();
+      const path = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}.jpg`;
       const base = ['https:/', 'cueeouauhsfaaczxivrr.supabase.co', 'storage/v1/object'].join('/');
       const res = await fetch(`${base}/images/${path}`, {
         method: 'POST',
         headers: {
           apikey: 'sb_publishable_WCTXe3MiQ0Pq-qxTn668hQ__QpS_yTz',
-          'Content-Type': f.type || 'image/jpeg',
+          'Content-Type': 'image/jpeg',
         },
-        body: f,
+        body: blob,
       });
       if (res.ok) {
         setter(`${base}/public/images/${path}`);
       } else {
-        setter(await compressImage(f));
+        setter(compressedDataUrl);
       }
     } catch {
       setter(await compressImage(f));
+    } finally {
+      setUploading(false);
     }
   };
+
 
 
 

@@ -59,9 +59,6 @@ function useStore<T>(key: string, init: T) {
     });
   };
 
-  return [val, update] as const;
-}
-
 
   return [val, update] as const;
 }

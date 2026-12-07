@@ -10,10 +10,10 @@ function useStore<T>(key: string, init: T) {
     try { const s = localStorage.getItem(key); return s ? JSON.parse(s) : init; } catch { return init; }
   });
 
-  useEffect(() => {
+    useEffect(() => {
     let active = true;
     fetch(`${SB_URL}/rest/v1/store_state?key=eq.${encodeURIComponent(key)}&select=value`, {
-      headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` },
+      headers: { apikey: SB_KEY },
     })
       .then((r) => r.json())
       .then((rows) => {
@@ -30,19 +30,19 @@ function useStore<T>(key: string, init: T) {
     setVal((prev) => {
       const resolved = typeof next === 'function' ? (next as (p: T) => T)(prev) : next;
       try { localStorage.setItem(key, JSON.stringify(resolved)); } catch {}
-      fetch(`${SB_URL}/rest/v1/store_state`, {
+      fetch(`${SB_URL}/rest/v1/store_state?on_conflict=key`, {
         method: 'POST',
         headers: {
           apikey: SB_KEY,
-          Authorization: `Bearer ${SB_KEY}`,
           'Content-Type': 'application/json',
           Prefer: 'resolution=merge-duplicates',
         },
-        body: JSON.stringify({ key, value: resolved }),
+        body: JSON.stringify({ key, value: resolved, updated_at: new Date().toISOString() }),
       }).catch(() => {});
       return resolved;
     });
   };
+
 
   return [val, update] as const;
 }

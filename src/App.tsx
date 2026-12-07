@@ -8,13 +8,23 @@ const SB_KEY = 'sb_publishable_WCTXe3MiQ0Pq-qxTn668hQ__QpS_yTz';
 function useStore<T>(key: string, init: T) {
   const [val, setVal] = useState<T>(init);
 
-  useEffect(() => {
+    useEffect(() => {
     let active = true;
     fetch(`${SB_URL}/rest/v1/store_state?key=eq.${encodeURIComponent(key)}&select=value`, {
       cache: 'no-store',
-      headers: { apikey: SB_KEY },
+      headers: {
+        apikey: SB_KEY,
+        Accept: 'application/json',
+      },
     })
-      .then((r) => (r.ok ? r.json() : null))
+      .then(async (r) => {
+        if (!r.ok) {
+          const err = await r.text();
+          alert(`خطأ في قراءة البيانات (${r.status}): ${err}`);
+          return null;
+        }
+        return r.json();
+      })
       .then((rows) => {
         if (!active || !Array.isArray(rows) || rows.length === 0) return;
         const remote = rows[0]?.value;

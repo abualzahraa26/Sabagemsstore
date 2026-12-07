@@ -172,6 +172,8 @@ export function AdminPanel({
                   <ImagePlus size={18} /> <span>صورة القسم من المعرض</span>
                   <input type="file" accept="image/*" onChange={(e) => onFile(e, setCatImg)} style={{ display: 'none' }} />
                 </label>
+                {uploading ? <div style={{ fontSize: 12, color: '#b45309' }}>جاري رفع الصورة...</div> : catImg && !catImg.includes('unsplash') && <img src={catImg} alt="" style={{ width: 64, height: 64, borderRadius: 10, objectFit: 'cover' }} />}
+
                 <button type="submit" className="gold-button">{editCatId ? 'حفظ التعديل ✓' : 'إضافة قسم +'}</button>
               </form>
               {categories.map((c) => (
@@ -300,6 +302,8 @@ export function AdminPanel({
                 <ImagePlus size={18} /> <span>صورة المنتج من المعرض</span>
                 <input type="file" accept="image/*" onChange={(e) => onFile(e, setProdImg)} style={{ display: 'none' }} />
               </label>
+                         {uploading ? <div style={{ fontSize: 12, color: '#b45309' }}>جاري رفع الصورة...</div> : prodImg && !prodImg.includes('unsplash') && <img src={prodImg} alt="" style={{ width: 64, height: 64, borderRadius: 10, objectFit: 'cover' }} />}
+
               <button type="submit" className="gold-button"><Plus size={16} /> إضافة المنتج</button>
             </form>
 

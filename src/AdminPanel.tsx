@@ -86,10 +86,30 @@ export function AdminPanel({
     { id: 'orders' as AdminTab, label: 'الطلبات', icon: ClipboardList },
   ];
 
-  const onFile = async (e: ChangeEvent<HTMLInputElement>, setter: (v: string) => void) => {
+    const onFile = async (e: any, setter: (url: string) => void) => {
     const f = e.target.files?.[0];
-    if (f) setter(await compressImage(f));
+    if (!f) return;
+    try {
+      const ext = (f.name.split('.').pop() || 'jpg').toLowerCase();
+      const path = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}.${ext}`;
+      const res = await fetch(`https://cueeouauhsfaaczxivrr.supabase.co{path}`, {
+        method: 'POST',
+        headers: {
+          apikey: 'sb_publishable_WCTXe3MiQ0Pq-qxTn668hQ__QpS_yTz',
+          'Content-Type': f.type || 'image/jpeg',
+        },
+        body: f,
+      });
+      if (res.ok) {
+        setter(`https://cueeouauhsfaaczxivrr.supabase.co{path}`);
+      } else {
+        setter(await compressImage(f));
+      }
+    } catch {
+      setter(await compressImage(f));
+    }
   };
+
 
   return (
     <div className="admin-shell" dir="rtl">

@@ -70,8 +70,10 @@ function useLocal<T>(key: string, init: T) {
 }
 
 export function App() {
-  const [categories, setCategories] = useStore<Category[]>('saba-categories', initialCategories);
-  const [products, setProducts] = useStore<Product[]>('saba-products', initialProducts);
+  const [rawCategories, setCategories] = useStore<Category[]>('saba-categories', initialCategories);
+const [rawProducts, setProducts] = useStore<Product[]>('saba-products', initialProducts);
+const categories = Array.isArray(rawCategories) ? rawCategories : initialCategories;
+const products = Array.isArray(rawProducts) ? rawProducts : initialProducts;
 const [cart, setCart] = useLocal<CartItem[]>('saba-cart', []);
 const [wishlist, setWishlist] = useLocal<string[]>('saba-wishlist', []);
   const [orders, setOrders] = useStore<Order[]>('saba-orders', []);

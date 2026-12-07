@@ -5,6 +5,7 @@ import { defaultPages, defaultSettings, defaultSlides, formatPrice, initialCateg
 const SB_URL = ['https:/', 'cueeouauhsfaaczxivrr.supabase.co'].join('/');
 const SB_KEY = 'sb_publishable_WCTXe3MiQ0Pq-qxTn668hQ__QpS_yTz';
 
+
 function useStore<T>(key: string, init: T) {
   const [val, setVal] = useState<T>(init);
 

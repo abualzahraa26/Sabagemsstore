@@ -5,7 +5,6 @@ import { defaultPages, defaultSettings, defaultSlides, formatPrice, initialCateg
 const SB_URL = ['https:/', 'cueeouauhsfaaczxivrr.supabase.co'].join('/');
 const SB_KEY = 'sb_publishable_WCTXe3MiQ0Pq-qxTn668hQ__QpS_yTz';
 
-
 function useStore<T>(key: string, init: T) {
   const [val, setVal] = useState<T>(init);
 
@@ -35,23 +34,34 @@ function useStore<T>(key: string, init: T) {
       const resolved = typeof next === 'function' ? (next as (p: T) => T)(prev) : next;
       fetch(`${SB_URL}/rest/v1/store_state?on_conflict=key`, {
         method: 'POST',
+        keepalive: true,
         headers: {
           apikey: SB_KEY,
           'Content-Type': 'application/json',
           Prefer: 'resolution=merge-duplicates',
         },
-        body: JSON.stringify({ key, value: resolved, updated_at: new Date().toISOString() }),
+        body: JSON.stringify({ key, value: resolved }),
       })
         .then(async (res) => {
           if (!res.ok) {
             const err = await res.text();
-            alert(`خطأ في الحفظ (${res.status}): ${err}`);
+            alert(`خطأ من Supabase (${res.status}): ${err}`);
+          } else {
+            const toast = document.createElement('div');
+            toast.textContent = '✓ تم الحفظ في السحابة بنجاح';
+            toast.style.cssText = 'position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#16a34a;color:#fff;padding:8px 18px;border-radius:99px;font-weight:700;font-size:13px;z-index:999999;box-shadow:0 4px 14px rgba(0,0,0,0.25);';
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 2500);
           }
         })
         .catch((e) => alert(`فشل الاتصال: ${e.message}`));
       return resolved;
     });
   };
+
+  return [val, update] as const;
+}
+
 
   return [val, update] as const;
 }

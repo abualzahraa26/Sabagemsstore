@@ -7,31 +7,45 @@ const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJ
 
 function useStore<T>(key: string, init: T) {
   const [val, setVal] = useState<T>(() => {
-    try { const s = localStorage.getItem(key); return s ? JSON.parse(s) : init; } catch { return init; }
+    try {
+      const s = localStorage.getItem(key);
+      return s ? JSON.parse(s) : init;
+    } catch {
+      return init;
+    }
   });
 
   useEffect(() => {
     let active = true;
     fetch(`${SB_URL}/rest/v1/store_state?key=eq.${encodeURIComponent(key)}&select=value`, {
-   cache: 'no-store',
+      cache: 'no-store',
       headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` },
     })
-      .then((r) => r.json())
+      .then((r) => (r.ok ? r.json() : null))
       .then((rows) => {
-        if (active && Array.isArray(rows) && rows.length > 0 && rows[0].value !== undefined) {
-          setVal(rows[0].value);
-          try { localStorage.setItem(key, JSON.stringify(rows[0].value)); } catch {}
+        if (!active || !Array.isArray(rows) || rows.length === 0) return;
+        const remote = rows[0]?.value;
+        if (remote !== undefined && remote !== null) {
+          if (Array.isArray(init) && !Array.isArray(remote)) return;
+          setVal(remote);
+          try {
+            localStorage.setItem(key, JSON.stringify(remote));
+          } catch {}
         }
       })
       .catch(() => {});
-    return () => { active = false; };
+    return () => {
+      active = false;
+    };
   }, [key]);
 
   const update = (next: T | ((prev: T) => T)) => {
     setVal((prev) => {
       const resolved = typeof next === 'function' ? (next as (p: T) => T)(prev) : next;
-      try { localStorage.setItem(key, JSON.stringify(resolved)); } catch {}
-       fetch(`${SB_URL}/rest/v1/store_state`, {
+      try {
+        localStorage.setItem(key, JSON.stringify(resolved));
+      } catch {}
+      fetch(`${SB_URL}/rest/v1/store_state?on_conflict=key`, {
         method: 'POST',
         headers: {
           apikey: SB_KEY,
@@ -40,17 +54,13 @@ function useStore<T>(key: string, init: T) {
           Prefer: 'resolution=merge-duplicates',
         },
         body: JSON.stringify({ key, value: resolved }),
-      })
-        .then(async (res) => {
-          if (!res.ok) {
-            const err = await res.text();
-            window.alert(`خطأ في الحفظ السحابي (${res.status}): ${err}`);
-          }
-        })
-        .catch((e) => window.alert(`فشل الاتصال بالسحابة: ${e.message}`));
-
+      }).catch(() => {});
+      return resolved;
     });
   };
+
+  return [val, update] as const;
+}
 
   return [val, update] as const;
 }

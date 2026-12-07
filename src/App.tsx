@@ -13,6 +13,7 @@ function useStore<T>(key: string, init: T) {
   useEffect(() => {
     let active = true;
     fetch(`${SB_URL}/rest/v1/store_state?key=eq.${encodeURIComponent(key)}&select=value`, {
+   cache: 'no-store',
       headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` },
     })
       .then((r) => r.json())

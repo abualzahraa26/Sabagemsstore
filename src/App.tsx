@@ -2,18 +2,18 @@ import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { ArrowLeft, ArrowRight, BadgeCheck, Check, Crown, Gem, Globe, Heart, Home, LayoutDashboard, Menu, Minus, Plus, Search, ShieldCheck, ShoppingBag, ShoppingCart, Sparkles, Star, Trash2, Truck, User, Video, Gift, X } from 'lucide-react';
 import { AdminPanel } from './AdminPanel';
 import { defaultPages, defaultSettings, defaultSlides, formatPrice, initialCategories, initialProducts, initialReviews, whatsappLink, type CartItem, type Category, type HeroSlide, type Order, type Product, type ReviewItem, type StorePage, type StoreSettings } from './storeData';
-const SB_URL = 'https://cueeouauhsfaaczxivrrsupabase.co';
-const SB_KEY = 'sb_publishable_WCTXe3MiQ0Pq-qxTn668hQ__QpS_yTz';
+const SB_URL = 'https://supabase.co';
+const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN1ZWVvdWF1aHNmYWFjenhpdnJyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1ODg5MzYsImV4cCI6MjExMjE2NDkzNn0.WRTcQiyU_XyB3NrtGRP5DodwK_NhO_C6Ja7ni-u0u6E';
 
 function useStore<T>(key: string, init: T) {
   const [val, setVal] = useState<T>(() => {
     try { const s = localStorage.getItem(key); return s ? JSON.parse(s) : init; } catch { return init; }
   });
 
-    useEffect(() => {
+  useEffect(() => {
     let active = true;
     fetch(`${SB_URL}/rest/v1/store_state?key=eq.${encodeURIComponent(key)}&select=value`, {
-      headers: { apikey: SB_KEY },
+      headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` },
     })
       .then((r) => r.json())
       .then((rows) => {
@@ -34,6 +34,7 @@ function useStore<T>(key: string, init: T) {
         method: 'POST',
         headers: {
           apikey: SB_KEY,
+          Authorization: `Bearer ${SB_KEY}`,
           'Content-Type': 'application/json',
           Prefer: 'resolution=merge-duplicates',
         },
@@ -42,6 +43,9 @@ function useStore<T>(key: string, init: T) {
       return resolved;
     });
   };
+
+  return [val, update] as const;
+}
 
 
   return [val, update] as const;

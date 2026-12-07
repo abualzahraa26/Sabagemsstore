@@ -7,35 +7,31 @@ const SB_KEY = 'sb_publishable_WCTXe3MiQ0Pq-qxTn668hQ__QpS_yTz';
 
 function useStore<T>(key: string, init: T) {
   const [val, setVal] = useState<T>(init);
+  const [loaded, setLoaded] = useState(false);
 
-    useEffect(() => {
+  useEffect(() => {
     let active = true;
-            fetch(`${SB_URL}/rest/v1/store_state?key=eq.${encodeURIComponent(key)}&select=value`, {
-
+    fetch(`${SB_URL}/rest/v1/store_state?key=eq.${encodeURIComponent(key)}&select=value`, {
       cache: 'no-store',
       headers: {
         apikey: SB_KEY,
         Accept: 'application/json',
       },
     })
-
-      .then(async (r) => {
-        if (!r.ok) {
-          const err = await r.text();
-          alert(`خطأ في قراءة البيانات (${r.status}): ${err}`);
-          return null;
-        }
-        return r.json();
-      })
+      .then((r) => (r.ok ? r.json() : null))
       .then((rows) => {
-        if (!active || !Array.isArray(rows) || rows.length === 0) return;
-        const remote = rows[0]?.value;
-        if (remote !== undefined && remote !== null) {
-          if (Array.isArray(init) && !Array.isArray(remote)) return;
-          setVal(remote);
+        if (!active) return;
+        if (Array.isArray(rows) && rows.length > 0 && rows[0]?.value !== undefined && rows[0]?.value !== null) {
+          const remote = rows[0].value;
+          if (!Array.isArray(init) || Array.isArray(remote)) {
+            setVal(remote);
+          }
         }
+        setLoaded(true);
       })
-      .catch(() => {});
+      .catch(() => {
+        if (active) setLoaded(true);
+      });
     return () => {
       active = false;
     };
@@ -50,30 +46,30 @@ function useStore<T>(key: string, init: T) {
         headers: {
           apikey: SB_KEY,
           'Content-Type': 'application/json',
-          Prefer: 'resolution=merge-duplicates',
+          Prefer: 'resolution=merge-duplicates,return=minimal',
         },
         body: JSON.stringify({ key, value: resolved }),
       })
         .then(async (res) => {
           if (!res.ok) {
             const err = await res.text();
-            alert(`خطأ من Supabase (${res.status}): ${err}`);
+            alert(`خطأ في الحفظ (${res.status}): ${err}`);
           } else {
             const toast = document.createElement('div');
             toast.textContent = '✓ تم الحفظ في السحابة بنجاح';
             toast.style.cssText = 'position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#16a34a;color:#fff;padding:8px 18px;border-radius:99px;font-weight:700;font-size:13px;z-index:999999;box-shadow:0 4px 14px rgba(0,0,0,0.25);';
             document.body.appendChild(toast);
-            setTimeout(() => toast.remove(), 2500);
+            setTimeout(() => toast.remove(), 2200);
           }
         })
-        .catch((e) => alert(`فشل الاتصال: ${e.message}`));
+        .catch((e) => alert(`فشل الاتصال بالسحابة: ${e.message}`));
       return resolved;
     });
   };
 
-
-  return [val, update] as const;
+  return [val, update, loaded] as const;
 }
+
 function useLocal<T>(key: string, init: T) {
   const [val, setVal] = useState<T>(() => {
     try { const s = localStorage.getItem(key); return s ? JSON.parse(s) : init; } catch { return init; }
@@ -83,19 +79,30 @@ function useLocal<T>(key: string, init: T) {
 }
 
 export function App() {
-  const [rawCategories, setCategories] = useStore<Category[]>('saba-categories', initialCategories);
-const [rawProducts, setProducts] = useStore<Product[]>('saba-products', initialProducts);
-const categories = Array.isArray(rawCategories) ? rawCategories : initialCategories;
-const products = Array.isArray(rawProducts) ? rawProducts : initialProducts;
-const [cart, setCart] = useLocal<CartItem[]>('saba-cart', []);
-const [wishlist, setWishlist] = useLocal<string[]>('saba-wishlist', []);
-  const [orders, setOrders] = useStore<Order[]>('saba-orders', []);
-  const [settings, setSettings] = useStore<StoreSettings>('saba-settings', defaultSettings);
-  const [pages, setPages] = useStore<StorePage[]>('saba-pages', defaultPages);
-  const [slides, setSlides] = useStore<HeroSlide[]>('saba-slides', defaultSlides);
-  const [reviews, setReviews] = useStore<ReviewItem[]>('saba-reviews', initialReviews);
-  const [subscribers, setSubscribers] = useStore<string[]>('saba-subscribers', []);
+  const [rawCategories, setCategories, catLoaded] = useStore<Category[]>('saba-categories', initialCategories);
+  const [rawProducts, setProducts, prodLoaded] = useStore<Product[]>('saba-products', initialProducts);
+  const [cart, setCart] = useLocal<CartItem[]>('saba-cart', []);
+  const [wishlist, setWishlist] = useLocal<string[]>('saba-wishlist', []);
+  const [rawOrders, setOrders] = useStore<Order[]>('saba-orders', []);
+  const [rawSettings, setSettings, setLoaded] = useStore<StoreSettings>('saba-settings', defaultSettings);
+  const [rawPages, setPages] = useStore<StorePage[]>('saba-pages', defaultPages);
+  const [rawSlides, setSlides] = useStore<HeroSlide[]>('saba-slides', defaultSlides);
+  const [rawReviews, setReviews] = useStore<ReviewItem[]>('saba-reviews', initialReviews);
+  const [rawSubscribers, setSubscribers] = useStore<string[]>('saba-subscribers', []);
 
+  const categories = Array.isArray(rawCategories) ? rawCategories : initialCategories;
+  const products = Array.isArray(rawProducts) ? rawProducts : initialProducts;
+  const orders = Array.isArray(rawOrders) ? rawOrders : [];
+  const settings = {
+    ...defaultSettings,
+    ...(rawSettings && typeof rawSettings === 'object' ? rawSettings : {}),
+    announcement: Array.isArray(rawSettings?.announcement) ? rawSettings.announcement : defaultSettings.announcement,
+    promoCodes: rawSettings?.promoCodes && typeof rawSettings.promoCodes === 'object' ? rawSettings.promoCodes : defaultSettings.promoCodes,
+  };
+  const pages = Array.isArray(rawPages) ? rawPages : defaultPages;
+  const slides = Array.isArray(rawSlides) ? rawSlides : defaultSlides;
+  const reviews = Array.isArray(rawReviews) ? rawReviews : initialReviews;
+  const subscribers = Array.isArray(rawSubscribers) ? rawSubscribers : [];
   const [tab, setTab] = useState<'home' | 'categories' | 'cart' | 'wishlist'>('home');
   const [menuOpen, setMenuOpen] = useState(false);
   const [catFilter, setCatFilter] = useState('الكل');
@@ -133,6 +140,9 @@ const [wishlist, setWishlist] = useLocal<string[]>('saba-wishlist', []);
     return () => clearInterval(timer);
   }, [slides]);
   const [stripPaused, setStripPaused] = useState(false);
+  if (window.location.pathname.startsWith('/admin') && (!catLoaded || !prodLoaded || !setLoaded)) {
+    return <div style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', fontFamily: 'Tajawal, sans-serif' }}>جاري تحميل بيانات المتجر من السحابة...</div>;
+  }
 
   if (window.location.pathname.startsWith('/admin')) {
     return <AdminPanel categories={categories} setCategories={setCategories} products={products} setProducts={setProducts} orders={orders} setOrders={setOrders} settings={settings} setSettings={setSettings} pages={pages} setPages={setPages} slides={slides} setSlides={setSlides} reviews={reviews} setReviews={setReviews} subscribers={subscribers} />;

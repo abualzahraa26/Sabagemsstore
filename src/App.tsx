@@ -30,7 +30,7 @@ function useStore<T>(key: string, init: T) {
     setVal((prev) => {
       const resolved = typeof next === 'function' ? (next as (p: T) => T)(prev) : next;
       try { localStorage.setItem(key, JSON.stringify(resolved)); } catch {}
-      fetch(`${SB_URL}/rest/v1/store_state?on_conflict=key`, {
+       fetch(`${SB_URL}/rest/v1/store_state`, {
         method: 'POST',
         headers: {
           apikey: SB_KEY,
@@ -38,15 +38,18 @@ function useStore<T>(key: string, init: T) {
           'Content-Type': 'application/json',
           Prefer: 'resolution=merge-duplicates',
         },
-        body: JSON.stringify({ key, value: resolved, updated_at: new Date().toISOString() }),
-      }).catch(() => {});
-      return resolved;
+        body: JSON.stringify({ key, value: resolved }),
+      })
+        .then(async (res) => {
+          if (!res.ok) {
+            const err = await res.text();
+            window.alert(`خطأ في الحفظ السحابي (${res.status}): ${err}`);
+          }
+        })
+        .catch((e) => window.alert(`فشل الاتصال بالسحابة: ${e.message}`));
+
     });
   };
-
-  return [val, update] as const;
-}
-
 
   return [val, update] as const;
 }

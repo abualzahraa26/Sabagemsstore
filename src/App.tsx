@@ -9,33 +9,40 @@ function useStore<T>(key: string, init: T) {
   const [val, setVal] = useState<T>(init);
   const [loaded, setLoaded] = useState(false);
 
-  useEffect(() => {
+    useEffect(() => {
     let active = true;
-    fetch(`${SB_URL}/rest/v1/store_state?key=eq.${encodeURIComponent(key)}&select=value`, {
-      cache: 'no-store',
-      headers: {
-        apikey: SB_KEY,
-        Accept: 'application/json',
-      },
-    })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((rows) => {
-        if (!active) return;
-        if (Array.isArray(rows) && rows.length > 0 && rows[0]?.value !== undefined && rows[0]?.value !== null) {
-          const remote = rows[0].value;
-          if (!Array.isArray(init) || Array.isArray(remote)) {
-            setVal(remote);
-          }
-        }
-        setLoaded(true);
+    const load = () => {
+      fetch(`${SB_URL}/rest/v1/store_state?key=eq.${encodeURIComponent(key)}&select=value`, {
+        cache: 'no-store',
+        headers: {
+          apikey: SB_KEY,
+          Accept: 'application/json',
+          'Cache-Control': 'no-cache',
+        },
       })
-      .catch(() => {
-        if (active) setLoaded(true);
-      });
+        .then((r) => (r.ok ? r.json() : null))
+        .then((rows) => {
+          if (!active) return;
+          if (Array.isArray(rows) && rows.length > 0 && rows[0]?.value !== undefined && rows[0]?.value !== null) {
+            const remote = rows[0].value;
+            if (!Array.isArray(init) || Array.isArray(remote)) {
+              setVal(remote);
+            }
+          }
+          setLoaded(true);
+        })
+        .catch(() => {
+          if (active) setLoaded(true);
+        });
+    };
+    load();
+    window.addEventListener('focus', load);
     return () => {
       active = false;
+      window.removeEventListener('focus', load);
     };
   }, [key]);
+
 
   const update = (next: T | ((prev: T) => T)) => {
     setVal((prev) => {

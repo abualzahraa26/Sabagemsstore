@@ -10,13 +10,14 @@ function useStore<T>(key: string, init: T) {
 
     useEffect(() => {
     let active = true;
-    fetch(`${SB_URL}/rest/v1/store_state?key=eq.${encodeURIComponent(key)}&select=value`, {
+        fetch(`${SB_URL}/rest/v1/store_state?key=eq.${encodeURIComponent(key)}&select=value&t=${Date.now()}`, {
       cache: 'no-store',
       headers: {
         apikey: SB_KEY,
         Accept: 'application/json',
       },
     })
+
       .then(async (r) => {
         if (!r.ok) {
           const err = await r.text();
